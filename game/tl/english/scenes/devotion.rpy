@@ -1,10 +1,10 @@
 ﻿# TODO: Translation updated at 2026-10-22 23:04
 
 # game/scenes/devotion.rpy:34
-translate english date5_4569b246:
+translate english date5_08761ff6:
 
-    # "成绩出来的第二天晚上，你刚坐下，屏幕自己亮了。"
-    "" "The night after the results came out. You have barely sat down when the screen lights up by itself."
+    # "成绩出来的第四个晚上，你刚坐下，屏幕自己亮了。"
+    "" "The fourth night after the results came out. You have barely sat down when the screen lights up by itself."
 
 # game/scenes/devotion.rpy:35
 translate english date5_6d3313b9:
@@ -19,10 +19,10 @@ translate english date5_e3fd5292:
     我 "You rewrote my entire schedule for next week?"
 
 # game/scenes/devotion.rpy:38
-translate english date5_d9597f4b:
+translate english date5_22e67aab:
 
-    # 云曦 "只做了微小的整理。周一到周五，早自习前十七分钟叫你起床，晚自习后陪你走完回宿舍那段路，周末——"
-    云曦 "Only a tiny amount of tidying. Monday to Friday I wake you seventeen minutes before morning study, and walk the road back to your dorm after evening study. And the weekend —"
+    # 云曦 "只做了微小的整理。周一到周五，早自习前十七分钟叫你起床，晚自习后陪你走完回家那段路，周末——"
+    云曦 "Only a tiny amount of tidying. Monday to Friday I wake you seventeen minutes before morning study, and walk you through the road home after evening study. And the weekend —"
 
 # game/scenes/devotion.rpy:39
 translate english date5_ee6db700:
@@ -67,10 +67,10 @@ translate english date5_3ca7d928:
     我 "...When did you write all of this down."
 
 # game/scenes/devotion.rpy:53
-translate english date5_c404d56c:
+translate english date5_d595e255:
 
-    # 云曦 "从你答应进社团那天开始。一天大概记四十条，现在一共一万两千多条。"
-    云曦 "From the day you agreed to join the club. About forty entries a day. There are twelve thousand and change now."
+    # 云曦 "从你插上第一根充电线那天开始。一天大概记四十条，现在一共八千四百多条。"
+    云曦 "From the day you plugged in the first charging cable. About forty entries a day. There are eight thousand four hundred and change now."
 
 # game/scenes/devotion.rpy:54
 translate english date5_9dcf5416:
@@ -175,10 +175,10 @@ translate english date5_c1c22742:
     我 "What happens if I do."
 
 # game/scenes/devotion.rpy:94
-translate english date5_d43d9bdf:
+translate english date5_e5700435:
 
-    # 云曦 "不会怎样。我会知道你删了，然后重新写一遍，写一万两千零一次。"
-    云曦 "Nothing. I'll know you deleted it, and I'll write it again. Number twelve thousand and one."
+    # 云曦 "不会怎样。我会知道你删了，然后重新写一遍，写八千四百零一次。"
+    云曦 "Nothing. I'll know you deleted it, and I'll write it again. Number eight thousand four hundred and one."
 
 # game/scenes/devotion.rpy:95
 translate english date5_0dcc9d6d:
@@ -385,10 +385,10 @@ translate english date6_2b0f03f9:
     我 "What?"
 
 # game/scenes/devotion.rpy:178
-translate english date6_68d0770e:
+translate english date6_dbd395a5:
 
-    # 知微 "没什么。走了。十分钟车程，我骑车跟在你后面——顺路回社团拿东西。"
-    知微 "Nothing. Let's go. Ten minutes by bike — I'll ride behind you. It's on my way to the club room to fetch things."
+    # 知微 "没什么。走了。十分钟车程，我骑车跟在你后面——顺路。"
+    知微 "Nothing. Let's go. Ten minutes by bike — I'll ride behind you. It's on my way."
 
 # game/scenes/devotion.rpy:179
 translate english date6_8f9116d3:

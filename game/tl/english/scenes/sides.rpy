@@ -259,10 +259,10 @@ translate english side3_e5938e56:
     知微 "...Don't overthink it. It was buy one, get one half off. Not buying would be a waste."
 
 # game/scenes/sides.rpy:99
-translate english side3_abadd9cf:
+translate english side3_311cb80e:
 
-    # 知微 "下周开始四则运算。乘积和商的法则——提前说好，会掉头发。"
-    知微 "Next week: arithmetic of derivatives. The product and quotient rules — I'm warning you in advance, hair will fall out."
+    # 知微 "下一课开始四则运算。乘积和商的法则——提前说好，会掉头发。"
+    知微 "Next lesson starts the arithmetic of derivatives. The product and quotient rules — I'm warning you in advance, hair will fall out."
 
 # game/scenes/sides.rpy:101
 translate english side3_56859ba2:
@@ -523,10 +523,10 @@ translate english side6_0b5949f4:
     云曦 "My advice is: right this second, close the mistake notebook. This is tonight's final data directive."
 
 # game/scenes/sides.rpy:193
-translate english side6_a444e526:
+translate english side6_e7c20426:
 
-    # "知微一直没说话。她把一样东西轻轻放在你面前的桌上——一支崭新的粉笔。"
-    "" "Zhiwei had been quiet all along. She gently sets something on the desk in front of you — a brand-new stick of chalk."
+    # "知微一直没说话。她把一样东西轻轻放在你面前的桌上——一支旧粉笔，笔身磨得发亮。"
+    "" "Zhiwei had been quiet all along. She gently sets something on the desk in front of you — an old stick of chalk, its body worn shiny."
 
 # game/scenes/sides.rpy:195
 translate english side6_94c48d20:
@@ -547,10 +547,10 @@ translate english side6_a9b042da:
     我 "...Something this precious-what if I lose it?"
 
 # game/scenes/sides.rpy:199
-translate english side6_84bb87c3:
+translate english side6_8ddb7724:
 
-    # 知微 "丢不了。它在我这里存了七年，本来就快生锈了。"
-    知微 "You can't lose it. It's been sitting with me for seven years-already half-rusty."
+    # 知微 "丢不了。它跟了我七年，从大一那年起，就没舍得用。"
+    知微 "You can't lose it. It's been with me for seven years, since my first year of university — I never could bring myself to use it."
 
 # game/scenes/sides.rpy:200
 translate english side6_54e1b0e0:
@@ -559,10 +559,10 @@ translate english side6_54e1b0e0:
     知微 "...Also. Among Yunxi's four thousand runs, I checked where the questions come from."
 
 # game/scenes/sides.rpy:201
-translate english side6_41c34b71:
+translate english side6_36766cae:
 
-    # 知微 "范围就是这七天的五十六道题。换句话说——见过的每一道题，今晚都不用再怕。"
-    知微 "The scope is exactly the 56 questions from these seven days. In other words — every question you've already seen, you never need to fear again tonight."
+    # 知微 "范围就是这七天学过的每一种题型。换句话说——见过的每一类题，今晚都不用再怕。"
+    知微 "The scope is every type of question from these seven days. In other words — every type you've already seen, you never need to fear again tonight."
 
 # game/scenes/sides.rpy:203
 translate english side6_92833b72:
@@ -640,4 +640,3 @@ translate english strings:
 
     old "把粉笔小心收进笔袋最里层"
     new "Carefully tuck the chalk into the innermost pocket of the pencil case"
-

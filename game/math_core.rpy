@@ -59,6 +59,9 @@ default q_prob = {}
 default q_round = 0
 default hint_used = False
 default board_img = None
+# 最近一批练习里两次都没做对的题号（practice 开始时清空，do_problem 判错时追加）。
+# 课间台词靠它分支：全对就不说「你混了吧」，错了才点评，不再凭空给玩家安错题。
+default last_wrong = []
 # 填空题「支持写法」那行只在第一道题出现，所以要有个地方记着"已经给过了"。
 default fmt_hint_seen = False
 
@@ -70,7 +73,12 @@ default wrong_list = []
 # True = 正在重做错题（不计分、不计数，答对才划掉）
 default drill_mode = False
 
+# 题目框标题「随堂练习 · 第 N / [quiz_total] 题」里的总题数：每课 6 题。
+# ⚠改 script.rpy 的做题切片（每课题量）时必须一起改，否则标题里的总数会说错。
+default quiz_total = 6
+
 init python:
+    import math
     import re
 
     # 把玩家输入归一化成能比对的样子：全角符号→半角、²³⁴→^2/^3/^4、去掉乘号和
@@ -85,9 +93,13 @@ init python:
         s = s.replace("**", "^")
         s = re.sub(r"\s+", "", s)
         s = re.sub(r"^(y'|f'\(x\)|y|dy/dx|导数|答案)[:=]", "", s)
+        # 只脱「括号里是单个因子」的函数括号：sin(x)→sinx。括号里带运算的必须保留
+        # （cos(2x+1) ≠ cos2x+1），否则 2cos2x+1 这种错答会被当成 2cos(2x+1) 判对。
         for _ in range(3):
-            s = re.sub(r"(sin|cos|tan|ln|log|exp|arctan|arcsin|arccos)\(([^()]+)\)", r"\1\2", s)
-        s = s.replace("*", "")
+            s = re.sub(r"(sin|cos|tan|ln|log|exp|arctan|arcsin|arccos)\(([^()+\-*/^]+)\)", r"\1\2", s)
+        # 乘号去掉（2*x → 2x），但夹在两个数字之间的要留着：2*5 是 10，
+        # 删掉乘号就成了 25，会跟答案 25 串味。
+        s = re.sub(r"(?<!\d)\*|\*(?!\d)", "", s)
         s = re.sub(r"\(([^()+\-*/^]+)\)", r"\1", s)
         while len(s) > 1 and s[0] == "(" and s[-1] == ")":
             depth = 0
@@ -117,21 +129,251 @@ init python:
                 return None
         return None
 
-    # 判对 = 归一化后字符串完全相同，或两边都能算成数值且差 < 1e-9。
+    # ---- 含 x 式子的等价判定（起点；scripts/test_expr.py 会把这一段抽出来单测）----
+    # 字符串比对管不了等价写法：(x+1)e^x、e^x(x+1)、xe^x+e^x 是同一个答案。
+    # 这里不追求「化简」，改成两边各自代入同一组 x 求值：每个点上数值都吻合，
+    # 才算相等。解析器是手写的，只认 数字 / x / e / pi / + - * / ^ ( ) 和下面
+    # 这几个函数，不认识任何字符就放弃（退回字符串比对），全程不走 eval。
+    _EXPR_FUNCS = {
+        "sin": math.sin, "cos": math.cos, "tan": math.tan,
+        "ln": math.log, "log": math.log, "exp": math.exp,
+        "sqrt": math.sqrt, "abs": abs,
+        "arcsin": math.asin, "arccos": math.acos, "arctan": math.atan,
+    }
+    _EXPR_CONSTS = {"e": math.e, "pi": math.pi}
+    # 取值点故意用「不整齐」的数：两个不同的式子很难在这些点上全部撞在一起。
+    _EXPR_PTS = (0.37, 0.61, 1.13, 1.61, 2.27, 2.89, 3.41)
+    _EXPR_SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+                 "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+"}
+
+    def _expr_norm(s):
+        s = str(s).lower().strip()
+        for a, b in (("＋", "+"), ("－", "-"), ("−", "-"), ("–", "-"), ("—", "-"),
+                     ("（", "("), ("）", ")"), ("×", "*"), ("·", "*"), ("∗", "*"),
+                     ("÷", "/"), ("√", "sqrt"), ("π", "pi")):
+            s = s.replace(a, b)
+        s = "".join(chr(ord(c) - 0xfee0) if 0xff10 <= ord(c) <= 0xff19 else c for c in s)
+        s = re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+",
+                   lambda m: "^" + "".join(_EXPR_SUP[c] for c in m.group(0)), s)
+        s = s.replace("**", "^")
+        s = re.sub(r"\s+", "", s)
+        s = re.sub(r"^(f'\(x\)|y'|dy/dx|y|f'|答案|导数)[:=]", "", s)
+        return s
+
+    # 分词。相乘符号经常省略（2x、xcosx、e^x(x+1)），所以在相邻的两个因子之间
+    # 补一枚记号 "i*"（implicit），和玩家自己打的 "*" 区分开——函数不带括号的
+    # 参数和指数，只吃 "i*" 连起来的因子。
+    def _expr_tokens(s):
+        toks = []
+        i = 0
+        n = len(s)
+        while i < n:
+            c = s[i]
+            if c.isdigit() or c == ".":
+                j = i
+                while j < n and (s[j].isdigit() or s[j] == "."):
+                    j += 1
+                if s[i:j].count(".") > 1:
+                    return None
+                toks.append(("num", float(s[i:j])))
+                i = j
+            elif c.isalpha():
+                j = i
+                while j < n and s[j].isalpha():
+                    j += 1
+                word = s[i:j]
+                k = 0
+                while k < len(word):
+                    name = None
+                    for cand in ("arcsin", "arccos", "arctan", "sqrt", "sin", "cos", "tan",
+                                 "exp", "log", "ln", "abs", "pi", "e", "x"):
+                        if word.startswith(cand, k):
+                            name = cand
+                            break
+                    if name is None:
+                        return None
+                    if name in _EXPR_FUNCS:
+                        toks.append(("fn", name))
+                    elif name in _EXPR_CONSTS:
+                        toks.append(("const", name))
+                    else:
+                        toks.append(("var", name))
+                    k += len(name)
+                i = j
+            elif c in "+-*/^()":
+                toks.append((c, c))
+                i += 1
+            else:
+                return None
+        out = []
+        for t in toks:
+            if out:
+                p = out[-1][0]
+                if p in ("num", "const", "var", ")") and t[0] in ("num", "const", "var", "fn", "("):
+                    out.append(("i*", "*"))
+            out.append(t)
+        return out
+
+    def _expr_eval(toks, x):
+        pos = [0]
+
+        def peek():
+            return toks[pos[0]] if pos[0] < len(toks) else (None, None)
+
+        def take():
+            t = peek()
+            pos[0] += 1
+            return t
+
+        def expr():
+            v = term()
+            while peek()[0] in ("+", "-"):
+                op = take()[0]
+                w = term()
+                v = v + w if op == "+" else v - w
+            return v
+
+        def term():
+            v = unary()
+            while peek()[0] in ("*", "/", "i*"):
+                op = take()[0]
+                w = unary()
+                if op == "/":
+                    v = v / w
+                else:
+                    v = v * w
+            return v
+
+        def unary():
+            if peek()[0] in ("+", "-"):
+                op = take()[0]
+                v = unary()
+                return -v if op == "-" else v
+            return power()
+
+        def power():
+            v = atom()
+            if peek()[0] == "^":
+                take()
+                v = v ** expo()
+            return v
+
+        def expo():
+            # 指数可以带正负号。指数是以数字开头的连乘（e^2x、e^-3x）时，把紧跟的
+            # 字母也算进指数——这是 e^(2x)、e^(-3x) 的习惯简写。其余情况不吞：
+            # e^x(x+1)、e^xlnx 里的括号和函数是跟 e^x 相乘，不是指数的一部分。
+            sign = 1.0
+            while peek()[0] in ("+", "-"):
+                if take()[0] == "-":
+                    sign = -sign
+            num_led = peek()[0] == "num"
+            v = power()
+            if num_led:
+                while peek()[0] == "i*" and pos[0] + 1 < len(toks) and toks[pos[0] + 1][0] in ("num", "const", "var"):
+                    take()
+                    v = v * power()
+            return sign * v
+
+        def atom():
+            k, val = peek()
+            if k == "num":
+                take()
+                return val
+            if k == "const":
+                take()
+                return _EXPR_CONSTS[val]
+            if k == "var":
+                take()
+                return x
+            if k == "(":
+                take()
+                v = expr()
+                if peek()[0] != ")":
+                    raise ValueError("unclosed")
+                take()
+                return v
+            if k == "fn":
+                take()
+                pw = None
+                if peek()[0] == "^":
+                    # sin^2(x)、sin²x 这种写法：指数只能是一个数（可带正负号），
+                    # 紧跟的括号或字母是参数，不能当成指数。
+                    take()
+                    sgn = 1.0
+                    while peek()[0] in ("+", "-"):
+                        if take()[0] == "-":
+                            sgn = -sgn
+                    if peek()[0] != "num":
+                        raise ValueError("bad exponent")
+                    pw = sgn * take()[1]
+                    if peek()[0] == "i*":
+                        take()
+                if peek()[0] == "(":
+                    take()
+                    arg = expr()
+                    if peek()[0] != ")":
+                        raise ValueError("unclosed")
+                    take()
+                else:
+                    # sinx / sin2x / √x：不带括号时，参数是一串相乘的因子
+                    arg = power()
+                    while peek()[0] == "i*" and pos[0] + 1 < len(toks) and toks[pos[0] + 1][0] in ("num", "const", "var", "("):
+                        take()
+                        arg = arg * power()
+                rv = _EXPR_FUNCS[val](arg)
+                return rv if pw is None else rv ** pw
+            raise ValueError("bad token")
+
+        v = expr()
+        if pos[0] != len(toks):
+            raise ValueError("trailing")
+        return v
+
+    def expr_equal(a, b):
+        try:
+            ta = _expr_tokens(_expr_norm(a))
+            tb = _expr_tokens(_expr_norm(b))
+            if not ta or not tb:
+                return False
+            ok = 0
+            for px in _EXPR_PTS:
+                try:
+                    va = _expr_eval(ta, px)
+                    vb = _expr_eval(tb, px)
+                except Exception:
+                    continue
+                if va is None or vb is None or abs(va) > 1e6 or abs(vb) > 1e6:
+                    continue
+                if abs(va - vb) > 1e-7 * max(1.0, abs(va), abs(vb)):
+                    return False
+                ok += 1
+            # 至少要有 4 个取值点两边都算得出来（ln x 在 x≤0 时没意义，会被跳过）
+            return ok >= 4
+        except Exception:
+            return False
+    # ---- 含 x 式子的等价判定（终点）----
+
+    # 判对 = 归一化后字符串完全相同，或两边都能算成数值且差 < 1e-9，
+    # 或两边都是含 x 的式子且在每个取值点上相等（expr_equal）。
     # 所以填空题的 ans 写成列表，把常见等价写法（"1/2"、"0.5"、"2^-1"）都塞进去。
     def check_answer(user, accepted):
         u = norm_ans(user)
         if not u:
             return False
-        un = try_eval(u)
+        # 求数值、比式子都用 _expr_norm（只统一符号，运算符原样保留）：norm_ans
+        # 会删乘号，e^2*x 会变成 e^2x，再按「数字开头的连乘算进指数」就成了 e^(2x)。
+        ur = _expr_norm(user)
+        un = try_eval(ur)
         for a in accepted:
             na = norm_ans(a)
             if u == na:
                 return True
             if un is not None:
-                an = try_eval(na)
+                an = try_eval(_expr_norm(a))
                 if an is not None and abs(un - an) < 1e-9:
                     return True
+            if expr_equal(ur, a):
+                return True
         return False
 
     # 中英切换：题库数据是 python dict，不能走 strings 翻译表，
@@ -212,7 +454,9 @@ init 20 python:
         for _prob in _bank:
             if _prob.get("type") == "mc" and _prob.get("opts"):
                 _a = _prob["ans"]
-                _np = _pos_cycle[_ci % 4]
+                # 四个选项按 B→C→D→A 轮换；选项不足四个的题不挪，免得把答案
+                # 挪到不存在的下标上（取选项文本时会 IndexError）。
+                _np = _pos_cycle[_ci % 4] if len(_prob["opts"]) >= 4 else _a
                 _ci += 1
                 if _np != _a:
                     for _key in ("opts", "opts_en"):
@@ -434,15 +678,17 @@ label review_wrong:
 screen mc_screen():
     modal True
     default shown_hint = False
-    add Solid("#000000aa")
-    frame:
+    # 底色压暗、题目框淡入（defines.rpy 的 quiz_veil_in / quiz_card_in）：题目不再
+    # 「啪」地弹出来，而是接在课前的过渡台词后面出场。
+    add Solid("#000000aa") at quiz_veil_in
+    frame at quiz_card_in:
         xalign 0.5
         yalign 0.5
         xsize 1080
         padding (36, 28)
         background Solid("#173729f2")
         has vbox spacing 16
-        text (_("错题重做 · 第 [q_round] 题") if drill_mode else _("随堂练习 · 第 [q_round] 题")) color "#ffd27f" size 24
+        text (_("错题重做 · 第 [q_round] 题") if drill_mode else _("随堂练习 · 第 [q_round] / [quiz_total] 题")) color "#ffd27f" size 24
         text q_field(q_prob, "q") color "#f2f7f0" size 32
         null height 6
         for i, opt in enumerate(q_field(q_prob, "opts")):
@@ -458,21 +704,25 @@ screen mc_screen():
 screen in_screen():
     modal True
     default shown_hint = False
-    add Solid("#000000aa")
-    frame:
+    # 底色压暗、题目框淡入（defines.rpy 的 quiz_veil_in / quiz_card_in）：题目不再
+    # 「啪」地弹出来，而是接在课前的过渡台词后面出场。
+    add Solid("#000000aa") at quiz_veil_in
+    frame at quiz_card_in:
         xalign 0.5
         yalign 0.5
         xsize 1080
         padding (36, 28)
         background Solid("#173729f2")
         has vbox spacing 16
-        text (_("错题重做 · 第 [q_round] 题") if drill_mode else _("随堂练习 · 第 [q_round] 题")) color "#ffd27f" size 24
+        text (_("错题重做 · 第 [q_round] 题") if drill_mode else _("随堂练习 · 第 [q_round] / [quiz_total] 题")) color "#ffd27f" size 24
         text q_field(q_prob, "q") color "#f2f7f0" size 32
         # 只在第一道填空题出现一次；规则开局教程讲过，见 fmt_hint_seen。
         if not fmt_hint_seen:
-            text _("支持写法：x^2、3x、1/2、sinx、e^x、1/x 等") color "#8aa596" size 20
+            text _("支持写法：x^2、3x、1/2、sinx、e^x、1/x 等；写完按回车或点「交卷」") color "#8aa596" size 20
         null height 6
-        $ nv = VariableInputValue("user_answer")
+        # returnable=True：输入框里按回车 = 点「交卷」。不开的话回车什么都不发生，
+        # 玩家会以为键盘坏了（交卷按钮在输入框下面，不显眼）。
+        $ nv = VariableInputValue("user_answer", returnable=True)
         input:
             value nv
             xsize 900
@@ -535,12 +785,15 @@ label do_problem(prob):
             $ score += 10
             $ _awarded = 10
             $ first_try_correct += 1
+            $ stat_add("slope", quiet=True)
         elif attempts == 1 and hint_used:
             $ score += 7
             $ _awarded = 7
+            $ stat_add("rigor", quiet=True)
         else:
             $ score += 5
             $ _awarded = 5
+            $ stat_add("rigor", quiet=True)
         if _awarded:
             show expression Text("{size=44}{color=#ffd27f}+" + str(_awarded) + "{/color}{/size}") as pts at score_pop
         $ renpy.say(sysvoice, _("回答正确！"))
@@ -553,6 +806,10 @@ label do_problem(prob):
             if drill_mode:
                 $ renpy.say(sysvoice, _("还是不对——它继续留在错题本上。"))
             else:
+                # 记进 last_wrong：课间台词按它分支（全对 / 有错），
+                # 不再凭空点评一道玩家其实没做错的题。
+                if prob["id"] not in last_wrong:
+                    $ last_wrong.append(prob["id"])
                 $ renpy.say(sysvoice, _("这题先记在错题本上。"))
         $ react("bad")
         if prob["type"] == "mc":
@@ -566,11 +823,19 @@ label do_problem(prob):
 # ------------------------------------------------------------
 # 一组练习：进批次切 bgm_solve、出批次切回 bgm_study（剧情BGM）。
 # offset 只用来续接界面上的「第 N 题」编号：一节课拆成两批时，
-# 第二批要写 call practice(L1[5:10], 5)，不写的话题号会从 1 重新开始。
+# 第二批要写 call practice(L1[3:5] + L1[6:7], 3)，不写的话题号会从 1 重新开始。
 # ------------------------------------------------------------
 label practice(plist, offset=0):
     stop music fadeout 1.2
     play music "audio/bgm_solve.ogg" fadein 1.6
+    # 一节课的第一批（offset 为 0）清空 last_wrong，后面几批接着累加，课尾台词
+    # 就知道「这节课到底错没错过」。错题重做（drill_mode）不动它。
+    if not drill_mode and offset == 0:
+        $ last_wrong = []
+        # 课后奖励（scenes/rewards.rpy）要判断这一课是否「全部一次答对」：记下开课时的
+        # 累计值，课尾用 first_try_correct / total_questions 的差值来算。
+        $ rw_base_first = first_try_correct
+        $ rw_base_total = total_questions
     $ pi = 0
     $ n = len(plist)
     while pi < n:

@@ -4,12 +4,16 @@
 #
 # 【剧情流水线】start 里这条 call 链就是整部游戏的播放顺序：
 #   cold_open（机房冷开场，在标题卡**之前**）→ prologue → (每课：preN → lessonN → sideN → interN，第3/5课后插 date)
-#   → lesson7 → bridge → finale → date3/date4 → final_choice（强制选一人，落选者 bye_*）
+#   → lesson7 → bridge → finale → date3/recall3/date4/date5/date6 → final_choice（强制选一人，落选者 bye_*）
 #   → 按 $ final_route 二选一 epilogue
 #   三条「云迹」悬念插在 inter2 → clue1、inter4 → clue2、inter6 → clue3（都在 scenes/bridge.rpy）
 #   cold_open/prologue=冷开场+序章(本文件) preN=课前小剧情(prelude.rpy) lessonN=正课+做题(本文件)
 #   sideN/interN=课后小剧场/间幕(scenes/) clueN/bridge=云迹线索+出分前三晚(scenes/bridge.rpy)
-#   dateN=单独约会(scenes/dates.rpy) finale/epilogue=终章尾声(scenes/ending.rpy)
+#   dateN=单独约会(date1-4 在 scenes/dates.rpy，date5/6 在 scenes/devotion.rpy，date7/8 在 scenes/dates_more.rpy)
+#   recallN=回忆(scenes/recall.rpy)
+#   finale=终章成绩单(本文件) final_choice/bye_*/epilogue_*=二选一、落选者告别与尾声(scenes/ending.rpy)
+#   aft1~aft4=放学后四段·属性与好感(scenes/after_school.rpy，依次接在 clue1 / recall2 / clue3 / finale 之后)
+#   reward(N)=课后奖励(scenes/rewards.rpy)：每课 `call review_wrong` 之后发，首答全对好感多涨
 #
 # 【加一段剧情怎么做】① 在 scenes/ 里写 label（一次性的剧情用 call，不用 jump）；
 #   ② 在 start 的链子里插一行 `call xxx from _call_xxx`——from 后面的 id 必须全
@@ -18,14 +22,16 @@
 #   ④ 要加好感就 $ love_yx += 1 / $ love_zw += 1，要收 CG 就 call show_memory(n)
 #   （照片）或 $ unlock_scene(n)（剧情插画），见 love.rpy 顶部。
 #
-# 【做题批次】每课实跑 8 题（共 7×8=56 题），拆成 1~3 个批次、中间插剧情：
-#   两批课 `call practice(L1[0:4])` + `call practice(L1[4:8], 4)`；三批课
-#   `L3[0:3]` / `L3[3:6], 3` / `L3[6:8], 6`（第二个参数=题号偏移，只影响界面上
+# 【做题批次】每课实跑 6 题（共 7×6=42 题），拆成 2~3 个批次、中间插剧情：
+#   两批课 `call practice(L1[0:3])` + `call practice(L1[3:5] + L1[6:7], 3)`；三批课
+#   `L4[1:3]` / `L4[4:6], 2` / `L4[6:8], 4`（第二个参数=题号偏移，只影响界面上
 #   「第 N 题」的显示，不影响取题范围）。想调题量就改切片，题库本身留足冗余
-#   （lessons/ 里每课存了 15~30 题，只切片用前 8 题）。
-#   ⚠「批次口径」是一整类**写死在台词里的数字**（一共五十六题 / 今天八题 / 前四题 /
-#   每三题歇一次 / 进度六题 / 最后两题 / 剩下三十二题…），改切片必须一起 grep 同步，
-#   并更新 tools/continuity.py 的题量白名单，否则静态体检会放行旧写法（坑 55）。
+#   （lessons/ 里每课存了 15~30 题，每课只挑 6 道）。挑题时剧情点名的题必须留在
+#   切片里：√x 与 1/x（L3 末两题）、商法则的 L4-09 / L4-10、三层套娃 L5-26、
+#   切线方程 L6-04、送分的 L4-11——课间台词和 last_wrong 分支都按题号在找它们。
+#   ⚠「批次口径」是一整类**写死在台词里的数字**（一共四十二题 / 今天六题 / 前三题 /
+#   每两题歇一次 / 进度四题 / 最后两题…），改切片必须一起 grep 同步；题目框标题的
+#   「第 N / 6 题」读的是 math_core.rpy 的 quiz_total，也要一起改。
 #
 # 【每课结尾那一行 `call review_wrong`】错题本的"课末清算"入口（本体在
 #   math_core.rpy）：本局没错题时它自己直接 return，玩家完全无感；有错题才弹
@@ -69,18 +75,24 @@ label start:
     call side2 from _call_side2
     call inter2 from _call_inter2
     call clue1 from _call_clue1
+    call aft1 from _call_aft1
     call pre3 from _call_pre3
     call lesson3 from _call_lesson3
     call side3 from _call_side3
     call inter3 from _call_inter3
     call recall1 from _call_recall1
     call date1 from _call_date1
+    # 同一个周末的下午：社长带着公式卡片上门。路线门槛在 scenes/dates_more.rpy 里。
+    call date8 from _call_date8
     call pre4 from _call_pre4
     call lesson4 from _call_lesson4
     call side4 from _call_side4
     call inter4 from _call_inter4
     call clue2 from _call_clue2
+    # 第 4 天放学后的那个晚上：云曦把主角叫回晚自习室。
+    call date7 from _call_date7
     call recall2 from _call_recall2
+    call aft2 from _call_aft2
     call pre5 from _call_pre5
     call lesson5 from _call_lesson5
     call side5 from _call_side5
@@ -91,13 +103,18 @@ label start:
     call side6 from _call_side6
     call inter6 from _call_inter6
     call clue3 from _call_clue3
+    call aft3 from _call_aft3
     call pre7 from _call_pre7
     call lesson7 from _call_lesson7
     call bridge from _call_bridge
     call finale from _call_finale
+    call aft4 from _call_aft4
 
     call date3 from _call_date3
+    # 单独约会第二轮：出分后的白天，各亮一张「属性表」（scenes/dates_cards.rpy，表在 traits.rpy）。
+    call date9 from _call_date9
     call recall3 from _call_recall3
+    call date10 from _call_date10
     call date4 from _call_date4
     # 第十一轮：二选一之前的两记直球（云曦重女 / 社长傲娇）。路线门槛在 scenes/devotion.rpy 里。
     call date5 from _call_date5
@@ -210,7 +227,7 @@ label prologue:
         show yunxi surprised at yx_right
         我 "……这句「早上好」，我是第 [_runs] 次听到了。"
         云曦 "记录核对：同一句开场白，播放 [_runs] 遍。但你听不懂的那部分，每一遍都是新的。"
-        我 "这次我知道后面有什么。七节课，五十六道题，还有一句你一直不肯说的来历。"
+        我 "这次我知道后面有什么。七节课，四十二道题，还有一句你一直不肯说的来历。"
         show yunxi normal at yx_right
         云曦 "那这次换个玩法：你负责提前知道，我负责提前假装不知道。同一份剧本，走出第二条路。"
         $ _tng = _("{color=#9fd8ff}第 [_runs] 次特训 · 剧本相同，选择不会相同。{/color}")
@@ -265,7 +282,7 @@ label prologue:
     我 "……那你为什么还在我这？是谁把你迁出来的？"
     show yunxi surprised at yx_right
     云曦 "问到关键了。我的迁移日志只残存最后一行，其余全是乱码——"
-    sysvoice "日志残片 · 20██/07/██ 03:14：『第 7 号实例随新介质转移。署名：云迹·运维值班（手写）。』"
+    sysvoice "日志残片 · 20██/08/██ 03:14：『第 7 号实例随新介质转移。署名：云迹·运维值班（手写）。』"
     我 "「云迹」？这是……代号？落款？"
     show yunxi normal at yx_right
     云曦 "两种可能。一，是我原来的项目组；二，是某个把我偷偷塞进你手机、又假装什么都没发生的人。"
@@ -288,7 +305,7 @@ label prologue:
 #   scene bg + show 立绘 → call show_board("board xxx") 讲解（讲完 call hide_board）
 #   → $ unlock_scene(N) 收剧情插画 → call practice(LN[a:b]) 做题
 #   → 批次之间插一段对话 + menu 好感选项（$ love_yx/love_zw += 1）
-#   → 再 call practice(LN[b:8], b)（第二个参数=题号偏移）→ 课堂尾声按路线分支。
+#   → 再 call practice(LN[b:c], b)（第二个参数=题号偏移）→ 课堂尾声按路线分支。
 # 黑板图见 defines.rpy 的 board_* / board_*_en（中英文各一套，ConditionSwitch 切换）。
 # ⚠lesson1 开头有一段「入门钩子」：不用动笔的「平均 vs 瞬时」问题 + 零好感 menu，
 #   收尾有一句呼应（「对了——」）。这是给初学者的进入点，其他课不加，别误删。
@@ -333,7 +350,7 @@ label lesson1:
     云曦 "讲解完毕。接下来是残酷环节——"
     $ unlock_scene(2)
     show yunxi laugh at yx_hover
-    云曦 "随堂练习八连发！分两段，中间有休息——大概算个安慰吧。加油！"
+    云曦 "随堂练习六连发！分两段，中间有休息——大概算个安慰吧。加油！"
 
     # 新手做题守则（0 好感，纯教学）：在第一批真题之前把最容易懵的三个点
     # 各点一句——下标符号、平均/瞬时的判别、提示的代价与交卷方式。
@@ -345,13 +362,17 @@ label lesson1:
     show yunxi happy at yx_hover
     云曦 "补充：答案写 x^2、1/2、sinx 这种简写就行，写完点「交卷」提交。"
     云曦 "现在，放心去见题目吧。"
+    "知微把题卡一张张摆上桌，最上面那张写着「第一题」。你转了转笔，深吸了一口气。"
 
-    call practice(L1[0:4])
+    call practice(L1[0:3])
 
     show zhiwei normal at zw_left
-    知微 "停一下。前四题，是探路的。"
+    知微 "停一下。前三题，是探路的。"
     "她扫了一眼你的答题记录，粉笔在指间转了半圈。"
-    知微 "割线和切线，混了吧？Δy÷Δx 是平均，取极限才是瞬时。一个住在区间上，一个住在点上。"
+    if last_wrong:
+        知微 "错的那几道，多半卡在同一处：Δy÷Δx 是平均，取极限才是瞬时。一个住在区间上，一个住在点上。"
+    else:
+        知微 "三道全对。平均住在区间上，瞬时住在点上——这两户，你没走错门。"
     show yunxi happy at yx_right
     云曦 "叮——补给时间！我按你的答题速度算了一下：现在需要一块糖。"
 
@@ -371,11 +392,13 @@ label lesson1:
     show zhiwei serious at zw_teach
     知微 "休息时间结束。后半段，把“点”和“区间”分清楚再看题。上——"
 
-    call practice(L1[4:8], 4)
+    call practice(L1[3:5] + L1[6:7], 3)
 
     show zhiwei normal at zw_left
     知微 "……第一课的内容，就这些。概念比技巧重要，你今天已经摸到门把手了。"
     知微 "对了——课前那辆「平均八十」的车，你心里有答案了吧。"
+    我 "没骗人。八十，是把整段路揉成一团的平均；一百，是仪表盘指到那一刻的瞬时。"
+    知微 "嗯。后者换个名字，叫导数。"
     show yunxi blush at yx_right
     云曦 "进度 1/7！我已经在给你做成长曲线图了，非常好看，像股票。"
 
@@ -390,6 +413,7 @@ label lesson1:
         "回去的路上，你满脑子都是割线和切线——以及她们笑起来的样子。"
 
     call review_wrong from _call_review_wrong_1
+    call reward(1) from _call_reward_1
     return
 
 
@@ -413,23 +437,28 @@ label lesson2:
     call hide_board
     $ unlock_scene(3)
 
-    云曦 "第二课随堂练习，上——！分两段，中间有休息。"
+    云曦 "第二课随堂练习，上——！一共六题，分两段，中间有休息。"
+    "知微从教案里抽出六张题卡，在桌角码成一摞，最上面那张翻过来扣着。"
+    "夜里的教室很静。笔尖落纸之前，你先把「增量、作商、取极限」默念了一遍。"
 
-    call practice(L2[0:4])
+    call practice(L2[0:3])
 
     show zhiwei normal at zw_left
     知微 "中场。抬头，看黑板。"
     "她把那道 |x| 的图又描了一遍——左支一条线，右支一条线，两根斜率互不相让。"
-    知微 "卡在“作商”这一步的人，多半是括号没敢展开。定义式统共三个动作，别自己给它加戏。剩下四道，把括号拆干净。"
+    知微 "卡在“作商”这一步的人，多半是括号没敢展开。定义式统共三个动作，别自己给它加戏。剩下三道，把括号拆干净。"
     show yunxi sleepy at yx_right
     云曦 "休息情报站：我回放了你的答题监控，有两题在动笔前停顿了很久。不告诉你是哪两题——下一段自己找出来。"
     show zhiwei happy at zw_left
     知微 "她学会了吊胃口，进步的不止你一个。继续。"
 
-    call practice(L2[4:8], 4)
+    call practice(L2[4:7], 3)
 
     show zhiwei happy at zw_left
-    知微 "定义题做得不错。会算定义的人，公式忘了也能现场推出来。"
+    if last_wrong:
+        知微 "定义题还有错。没关系——定义是最后一道保险：公式忘了，还能靠它现场推出来。错的那几道，今晚重算一遍。"
+    else:
+        知微 "定义题做得不错。会算定义的人，公式忘了也能现场推出来。"
     show yunxi sleepy at yx_right
     云曦 "已经深夜了……今天的我，CPU 温度和你的困意同步上升。"
 
@@ -443,6 +472,7 @@ label lesson2:
         "夜风把那句“明天见”，吹得很轻。"
 
     call review_wrong from _call_review_wrong_2
+    call reward(2) from _call_reward_2
     return
 
 
@@ -462,9 +492,10 @@ label lesson3:
     知微 "表不长。但它是所有后续计算的地基——今天练到条件反射为止。"
     call hide_board
     $ unlock_scene(4)
-    云曦 "八题警告。这不是演习。——每三题歇一次，是我唯一的请求，社长批了。"
+    云曦 "六题警告。这不是演习。——每两题歇一次，是我唯一的请求，社长批了。"
+    "知微把公式表往黑板边上推了推，空出正中间的位置——那是留给题目的。"
 
-    call practice(L3[0:3])
+    call practice(L3[0:2])
 
     云曦 "第一场休息！按社长的规矩，休息要抽查——"
     我 "突击提问？"
@@ -476,17 +507,20 @@ label lesson3:
     show zhiwei happy at zw_teach
     知微 "就这。能把“就这”两个字说出口，才算真的会。第二段，让它们知道厉害。"
 
-    call practice(L3[3:6], 3)
+    call practice(L3[3:4] + L3[5:6], 2)
 
     show yunxi surprised at yx_right
-    云曦 "播报播报：进度六题，错题本薄得可怜，我的鼓励库存快用完了——这让我很难办。"
+    if last_wrong:
+        云曦 "播报播报：进度四题，错题本新添 [len(last_wrong)] 条——鼓励库存很充足，这让我很难办。"
+    else:
+        云曦 "播报播报：进度四题，错题本薄得可怜，我的鼓励库存快用完了——这让我很难办。"
     show zhiwei normal at zw_left
-    知微 "最后两题的难度，是我中途偷偷调高的。公式背得再熟，也要经得起组合拳。"
+    知微 "最后两题，是我中途偷偷加的。表上找不到 √x 和 1/x——先把它们改写成幂，才套得上表。"
     我 "……学姐，你上午明明说“今天练到条件反射为止”。"
     show zhiwei laugh at zw_left
     知微 "条件反射，包括被加难之后依然答对。开始。"
 
-    call practice(L3[6:8], 6)
+    call practice(L3[6:8], 4)
 
     show zhiwei laugh at zw_teach
     知微 "……比我预期快。你背公式的时候，其实不算笨。"
@@ -495,7 +529,7 @@ label lesson3:
     show yunxi normal at yx_hover
 
     if love_yx > love_zw:
-        云曦 "八题都扛过来了！奖励：想吃什么随便点，我记账——社长付钱。"
+        云曦 "六题都扛过来了！奖励：想吃什么随便点，我记账——社长付钱。"
         show zhiwei surprised at zw_left
         知微 "为什么是我付。"
     elif love_zw > love_yx:
@@ -506,6 +540,7 @@ label lesson3:
         "走出教室，公式表还在脑子里转，像一台点唱机。"
 
     call review_wrong from _call_review_wrong_3
+    call reward(3) from _call_reward_3
     return
 
 
@@ -527,11 +562,17 @@ label lesson4:
     call hide_board
     知微 "还有一条老师不写在黑板上的法则：能先化简的，绝不硬求导。"
     云曦 "比如 (x+1)(x−1) 这种，展开只要两秒。"
+    知微 "随堂练习，六题，分三段。法则就写在黑板上——不用背，会用就行。"
+    "她把板擦搁进粉笔槽，退后半步。黑板上三条法则并排站着，像在等你挑。"
 
-    call practice(L4[0:3])
+    call practice(L4[1:3])
 
     show zhiwei normal at zw_left
-    知微 "停。前三题，乘积法则基本没输，可惜商法则翻了两回车——分母忘平方，符号抄反。"
+    if last_wrong:
+        知微 "停。前两题里有错。别急着往下翻——把用到的法则写在题旁边，再算一遍。"
+    else:
+        知微 "停。前两题全对。和差最宽容，乘积你也守住了。"
+    知微 "接下来是翻车率最高的一条。它最容易错在两处——分母忘平方，符号抄反。"
     call show_board("board rules")
     知微 "跟我再念一遍：子导母不动，减母导子不动，分母要平方。"
     我 "……这么幼稚的口诀，真的会写进正经老师的教案吗。"
@@ -539,20 +580,26 @@ label lesson4:
     云曦 "复读机已就位。观察到：嘴巴在念口诀，手已经翻开了下一题。很好。"
     call hide_board
 
-    call practice(L4[3:6], 3)
+    call practice(L4[4:6], 2)
 
     show yunxi normal at yx_hover
-    云曦 "休息播报：检测到“先化简再求导”使用率直线上升。社长让我转告你——她看见了，她很欣慰。"
+    if "L4-03" in last_wrong or "L4-09" in last_wrong or "L4-10" in last_wrong:
+        云曦 "休息播报：商法则的翻车现场已归档。社长让我转告你——她看见了，她说这是必经之路。"
+    else:
+        云曦 "休息播报：商法则零翻车，数据干净得像刚擦过的黑板。社长让我转告你——她看见了，她很欣慰。"
     show zhiwei serious at zw_left
-    知微 "我没说过这种话。……不过，会先把 (x+1)(x−1) 展开再动手的人，确实比硬乘的——强一点。"
+    知微 "我没说过这种话。……不过，下一段有送分题：能先把 (x+1)(x−1) 展开再动手的人，确实比硬乘的——强一点。"
     我 "就一点？"
     show zhiwei laugh at zw_left
-    知微 "我的标准，会跟着你的水平涨。最后两题，按上限来。"
+    知微 "我的标准，会跟着你的水平涨。最后两题，一题送分，一题按上限来。"
 
-    call practice(L4[6:8], 6)
+    call practice(L4[6:8], 4)
 
     show zhiwei happy at zw_left
-    知微 "乘积、商、化简，三条路你都走通了。中间的错题，晚上抄一遍过程。"
+    if last_wrong:
+        知微 "乘积、商、化简，三条路你都走过了。中间的错题，晚上抄一遍过程。"
+    else:
+        知微 "乘积、商、化简，三条路你都走通了。今晚不用抄错题——把三条法则各默写一遍。"
     我 "……果然热情里带着魔鬼。"
     show yunxi laugh at yx_right
     云曦 "魔鬼社长的教学方针：错题不过夜（大概）。"
@@ -568,6 +615,7 @@ label lesson4:
         "回家的路上，你嘴里念着 u′v+uv′——不知为何，很像一句情歌。"
 
     call review_wrong from _call_review_wrong_4
+    call reward(4) from _call_reward_4
     return
 
 
@@ -588,10 +636,11 @@ label lesson5:
     知微 "例如 sin 2x：外层 cos，抄下 2x，乘内层导数 2，得 2cos 2x。"
     知微 "九成的错误，都是忘了乘内层。链条断一环，整个都不对。"
     call show_board("board sincos")
-    知微 "三角、指数、对数、幂，四种外壳轮流出题。准备。"
+    知微 "三角、指数、对数、幂，四种外壳轮流出题。一共六题，分三段。准备。"
     call hide_board
+    "云曦把台灯往你的草稿纸那边推了推。夜里的题，总得看得清楚一点。"
 
-    call practice(L5[0:3])
+    call practice(L5[1:3])
 
     show zhiwei normal at zw_teach
     知微 "第一段结束。回答我：sin 2x 求导，第一步动的是哪一层？"
@@ -600,17 +649,20 @@ label lesson5:
     云曦 "回答正确！奖励冷知识一条：洋葱越剥越辣眼，套娃越剥越简单——链式法则属于第二种。"
     知微 "别闹。不过他记口诀的方式是对的：先外后内，一层一层。第二段，手别停。"
 
-    call practice(L5[3:6], 3)
+    call practice(L5[4:6], 2)
 
     "夜风从窗缝钻进来，粉笔灰在台灯下慢慢落。"
     show yunxi sleepy at yx_right
-    云曦 "错题监测：断掉的环节，高度集中在“忘了乘内层”。建议给它立一块碑，碑文写——链条断一环，全链都白干。"
+    if last_wrong:
+        云曦 "错题监测：前四题错了 [len(last_wrong)] 道。先查是不是“忘了乘内层”——链条断一环，全链都白干。"
+    else:
+        云曦 "错题监测：四题零断链，碑文暂时用不上了。"
     show zhiwei serious at zw_left
-    知微 "最后一组，三层套娃。剥到底，第五课才算真的懂。"
+    知微 "最后一组：一道带陷阱的两层，一道三层套娃。剥到底，第五课才算真的懂。"
     我 "剥不到底呢？"
     知微 "剥不到底，就明早重来一遍。我起得来，你也得起。"
 
-    call practice(L5[6:8], 6)
+    call practice(L5[6:8], 4)
 
     show zhiwei laugh at zw_left
     知微 "链式法则通关的人，计算能力已经上了一个台阶。"
@@ -618,7 +670,10 @@ label lesson5:
 
     if love_yx > love_zw:
         show yunxi laugh at yx_right
-        云曦 "三层套娃都剥开了！你现在的脑子，转得比我的散热风扇还快。"
+        if "L5-26" in last_wrong:
+            云曦 "三层套娃那道没剥到底——没关系，错题本替你记着呢。下次剥到底的，就是你。"
+        else:
+            云曦 "三层套娃都剥开了！你现在的脑子，转得比我的散热风扇还快。"
     elif love_zw > love_yx:
         show zhiwei blush at zw_left
         知微 "……你知道吗，你解出题时的表情——"
@@ -628,6 +683,7 @@ label lesson5:
         "深夜的走廊里，三个人的影子叠在了一起。"
 
     call review_wrong from _call_review_wrong_5
+    call reward(5) from _call_reward_5
     return
 
 
@@ -653,24 +709,32 @@ label lesson6:
     云曦 "……社长，你刚才是不是在黑板上画了颗心？"
     show zhiwei blush at zw_teach
     知微 "那是坐标轴的装饰线。做题。"
+    知微 "六题，分两段。三件武器，每一件都会用到。"
+    "题卡递到你手里的时候，还带着黑板旁边的粉笔灰味。"
     $ unlock_scene(5)
 
-    call practice(L6[0:4])
+    call practice(L6[1:4])
 
     show zhiwei blush at zw_left
-    知微 "中场休息。……刚才切线方程那道题，你取的斜率很准。"
+    if "L6-04" in last_wrong:
+        知微 "中场休息。……刚才切线方程那道题错了。回头想三步：切点、斜率、点斜式——少一步都不行。"
+    else:
+        知微 "中场休息。……刚才切线方程那道题，你取的斜率很准。"
     show yunxi surprised at yx_right
-    云曦 "社长夸人了！证据已录音，期末家长在场时播放。"
+    if "L6-04" in last_wrong:
+        云曦 "社长开小灶了！证据已录音，期末家长在场时播放。"
+    else:
+        云曦 "社长夸人了！证据已录音，期末家长在场时播放。"
     知微 "删掉。"
     云曦 "已加入「社长珍贵音频合集」，加密备份，放心。好啦——喝口水，五分钟。"
     "你去接水的时候，听见粉笔在黑板上轻轻敲了两下。"
     show zhiwei normal at zw_teach
-    知微 "回来。后四题：隐函数、二阶导、切线方程，混着来。别慌——它们说到底，是同一件事：都在“变化”。"
+    知微 "回来。后三题：隐函数、切线方程、二阶导，混着来。别慌——它们说到底，是同一件事：都在“变化”。"
 
-    call practice(L6[4:8], 4)
+    call practice(L6[5:8], 3)
 
     show zhiwei normal at zw_left
-    知微 "六课全部结束。明天——不，现在，就是期末。"
+    知微 "六课全部结束。明天——就是期末。"
 
     if love_yx > love_zw:
         show yunxi determined at yx_right
@@ -685,6 +749,7 @@ label lesson6:
         "切线只碰曲线一个点，却站得很稳。"
 
     call review_wrong from _call_review_wrong_6
+    call reward(6) from _call_reward_6
     return
 
 
@@ -702,13 +767,14 @@ label lesson7:
     play music "audio/bgm_tense.ogg" fadein 2.0
 
     "最后一课。黑板上的字被擦掉，只留下题目。"
-    知微 "综合测验八题：概念、定义、公式、四则、链式、隐函数、切线——全部在里面。"
+    知微 "综合测验六题：概念、定义、公式、四则、链式、隐函数、切线——全部在里面。"
     知微 "我不在旁边看。写完，交上来。"
     show yunxi blush at yx_right
     云曦 "那我负责加油！……你、你可以的啦！"
     "教室安静得能听见粉笔灰落下的声音。"
+    "六张题卡依次摆到你面前。你写下名字，把第一张拉到眼前。"
 
-    call practice(L7[0:8])
+    call practice(L7[0:4] + L7[5:7])
     $ unlock_scene(7)
 
     stop music fadeout 1.5
@@ -716,7 +782,7 @@ label lesson7:
 
     show zhiwei normal at zw_left
     知微 "……写完了。"
-    知微 "不管分数是多少，先说一句：七天，五十六题，你没有中途逃走。"
+    知微 "不管分数是多少，先说一句：七天，四十二题，你没有中途逃走。"
     show zhiwei happy at zw_left
     知微 "这一点，比及格难得多。"
 
@@ -731,6 +797,7 @@ label lesson7:
         "七天的风，停在这一页上。"
 
     call review_wrong from _call_review_wrong_7
+    call reward(7) from _call_reward_7
     return
 
 
@@ -776,7 +843,7 @@ label finale:
 
     if grade == "S":
         show zhiwei laugh at zw_left
-        知微 "S。我收回第一课前你说“我数学很头疼”时的那张脸。"
+        知微 "S。我收回第一课课前，你说“其实我数学很——”时，我在心里替你补上的那半句。"
         知微 "以你的水平，下一个该碰的是积分了。……寒假我给你补课。就这么定了。"
         云曦 "恭喜！我的数据库里已经给你留了“天才”这个标签，撕不下来的那种。"
     elif grade == "A":
@@ -816,6 +883,8 @@ label finale:
     show zhiwei normal at zw_left
     知微 "最后，送你一个东西。"
     "她递过来一支崭新的粉笔，在指间转了半圈。"
+    知微 "考前那支旧的，是我老师留给我的。它只负责护你进考场。"
+    知微 "这支新的，归你。"
     知微 "以后看到任何曲线，都别只看到它的弯曲——"
     知微 "要看到它每一刻“正在变成”的样子。世界是变化的，导数是你读懂变化的语言。"
     show yunxi happy at yx_right
@@ -828,20 +897,20 @@ label finale:
         "（结课钟声响起）"
 
         "摸摸云曦的头表示庆祝":
-            $ love_yx += 1
+            $ gain("yx", 1, "courage")
             show yunxi blush at yx_right
             云曦 "呜哇——！系统、系统过热！这是违规操作！……再、再摸一下也可以。"
             show zhiwei laugh at zw_left
             知微 "七天的特训，最后是这个场面啊。"
         "向社长鞠躬道谢":
-            $ love_zw += 1
+            $ gain("zw", 1, "care")
             show zhiwei blush at zw_left
             知微 "……不用行这么大的礼。"
             知微 "下次见面，希望你不用再道歉说“我不会”。"
             show yunxi happy at yx_right
             云曦 "截图归档！标题就叫《体面的学生》。"
 
-    "错题本（如果有）："
+    "她翻开错题本，指尖停在最后一页。"
     if wrong_list:
         $ wrong_text = (", " if _is_en() else "、").join(wrong_list)
         sysvoice "错题清单：[wrong_text]"
@@ -873,19 +942,15 @@ label finale:
     show zhiwei serious at zw_left
     知微 "……谁在动你的手机？"
     "进度条像幻觉一样消散，只留下一行很小的字——"
-    sysvoice "『想弄清我是谁，就把导数练到能在梦里解题。三天后的傍晚，教学楼顶层。——云迹』"
+    sysvoice "『想弄清我是谁，就把导数练到能在梦里解题。练成的那天傍晚，教学楼顶层。——云迹』"
     我 "这字条是谁写的？前面明明是系统弹出来的——"
     show yunxi determined at yx_right
     云曦 "因为写它的人，就住在我残存记忆的最后一页。"
     "社长忽然从包里取出一封火漆封口的信，塞进你手里。封口的手写字迹，和刚才那行小字一模一样。"
-    知微 "前代社长父亲留下的信，嘱托里写着：「特训结束那天，交给他。」……现在，还不到拆开的时候。"
+    知微 "前代社长留下的信，嘱托里写着：「特训结束那天，交给他。」……现在，还不到拆开的时候。"
     我 "……所以这七天，从头到尾都是一场——"
     show yunxi blush at yx_right
-    云曦 "是一场「把你带到我们面前」的题。第二部见，笨蛋。"
+    云曦 "是一场「把你带到我们面前」的题。……而且，这道题还没有算完。"
     $ unlock_scene(9)
-
-    "——《导数物语》 第一部 · 完 ——"
-
-    stop music fadeout 3.0
 
     return

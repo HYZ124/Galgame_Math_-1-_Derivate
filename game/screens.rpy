@@ -307,10 +307,13 @@ screen quick_menu():
 
     if quick_menu:
 
+        key "K_p" action Show("status_panel")
+
         hbox:
             style_prefix "quick"
             style "quick_menu"
 
+            textbutton _("属性") action Show("status_panel")
             textbutton _("回退") action Rollback()
             textbutton _("回想记录") action ShowMenu('history')
             textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
@@ -1642,10 +1645,13 @@ screen quick_menu():
 
     if quick_menu:
 
+        key "K_p" action Show("status_panel")
+
         hbox:
             style "quick_menu"
             style_prefix "quick"
 
+            textbutton _("属性") action Show("status_panel")
             textbutton _("回退") action Rollback()
             textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("自动") action Preference("auto-forward", "toggle")

@@ -1,7 +1,7 @@
 ﻿# ============================================================
 # 第 4 课题库：导数的四则运算（25 题）
 #
-# 【实跑题量】本文件存 25 题，游戏里只取前 8 题——切片位置在 script.rpy 的
+# 【实跑题量】本文件存 25 题，游戏里每课从前 8 题里挑 6 题——切片位置在 script.rpy 的
 #   `call practice(L4[a:b], off)`（off 只续接界面题号）。要加题量改切片，别删题。
 # 【加一题的字段】id（L4-NN，全工程唯一）/ type（mc 或 in）/ q / opts（4 项，仅 mc）/
 #   ans / hint / why。ans：mc 写正确项下标且**永远写 0**，位置由 math_core 的 init 20
@@ -20,31 +20,11 @@ init python:
          "hint": "加减法是最宽容的：可以一项一项分开求导。",
          "why": "和（差）的导数等于导数的和（差），逐项求导即可。"},
 
-        {"id": "L4-02", "type": "mc",
-         "q": "乘积的求导法则 (uv)′ = ？",
-         "opts": ["u′v + uv′", "u′v′", "uv′ − u′v", "u′v − uv′"],
-         "ans": 0,
-         "hint": "口诀：前导后不动，加后导前不动。",
-         "why": "(uv)′ = u′v + uv′。两项相“加”，这是乘积法则的标志。"},
-
-        {"id": "L4-03", "type": "mc",
-         "q": "商的求导法则 (u/v)′ = ？（v ≠ 0）",
-         "opts": ["(u′v − uv′) ÷ v²", "(uv′ − u′v) ÷ v²", "u′ ÷ v′", "(u′v + uv′) ÷ v²"],
-         "ans": 0,
-         "hint": "口诀：子导母不动，减母导子不动，分母平方。（分子顺序：u′v 在前）",
-         "why": "(u/v)′ = (u′v − uv′)/v²。分子是“减”，分母要平方。"},
-
         {"id": "L4-04", "type": "in",
          "q": "求导：f(x) = x² + sin x",
          "ans": ["2x+cosx"],
          "hint": "逐项求导。",
          "why": "(x²)′ + (sin x)′ = 2x + cos x。"},
-
-        {"id": "L4-05", "type": "in",
-         "q": "求导：f(x) = x³ − cos x",
-         "ans": ["3x^2+sinx"],
-         "hint": "注意 (cos x)′ = −sin x，负负得正。",
-         "why": "3x² − (−sin x) = 3x² + sin x。减负号变加，是高频错误点。"},
 
         {"id": "L4-06", "type": "in",
          "q": "求导：f(x) = x·e^x",
@@ -52,17 +32,12 @@ init python:
          "hint": "乘积法则：u=x，v=e^x。",
          "why": "1·e^x + x·e^x = (x+1)e^x。提取公因式 e^x 更简洁。"},
 
-        {"id": "L4-07", "type": "in",
-         "q": "求导：f(x) = x·sin x",
-         "ans": ["sinx+xcosx", "xcosx+sinx"],
-         "hint": "(uv)′ = u′v + uv′，u=x，v=sin x。",
-         "why": "1·sin x + x·cos x = sin x + x cos x。"},
-
-        {"id": "L4-08", "type": "in",
-         "q": "求导：f(x) = x²·ln x",
-         "ans": ["2xlnx+x", "x+2xlnx"],
-         "hint": "u=x²，v=ln x，用乘积法则。",
-         "why": "2x·ln x + x²·(1/x) = 2x ln x + x。第二项约掉一个 x。"},
+        {"id": "L4-03", "type": "mc",
+         "q": "商的求导法则 (u/v)′ = ？（v ≠ 0）",
+         "opts": ["(u′v − uv′) ÷ v²", "(uv′ − u′v) ÷ v²", "u′ ÷ v′", "(u′v + uv′) ÷ v²"],
+         "ans": 0,
+         "hint": "口诀：子导母不动，减母导子不动，分母平方。（分子顺序：u′v 在前）",
+         "why": "(u/v)′ = (u′v − uv′)/v²。分子是“减”，分母要平方。"},
 
         {"id": "L4-09", "type": "in",
          "q": "求导：f(x) = x ÷ e^x",
@@ -81,6 +56,37 @@ init python:
          "ans": ["2x"],
          "hint": "(x+1)(x−1) 是平方差公式，先展开。",
          "why": "f(x) = x² − 1，所以 f′(x) = 2x。能化简先化简，比硬上乘积法则快。"},
+
+        {"id": "L4-16", "type": "in",
+         "q": "求导：f(x) = e^x·sin x",
+         "ans": ["e^x(sinx+cosx)", "e^xsinx+e^xcosx"],
+         "hint": "u=e^x，v=sin x；e^x 求导不变。",
+         "why": "e^x·sin x + e^x·cos x = e^x(sin x + cos x)。"},
+
+        {"id": "L4-02", "type": "mc",
+         "q": "乘积的求导法则 (uv)′ = ？",
+         "opts": ["u′v + uv′", "u′v′", "uv′ − u′v", "u′v − uv′"],
+         "ans": 0,
+         "hint": "口诀：前导后不动，加后导前不动。",
+         "why": "(uv)′ = u′v + uv′。两项相“加”，这是乘积法则的标志。"},
+
+        {"id": "L4-05", "type": "in",
+         "q": "求导：f(x) = x³ − cos x",
+         "ans": ["3x^2+sinx"],
+         "hint": "注意 (cos x)′ = −sin x，负负得正。",
+         "why": "3x² − (−sin x) = 3x² + sin x。减负号变加，是高频错误点。"},
+
+        {"id": "L4-07", "type": "in",
+         "q": "求导：f(x) = x·sin x",
+         "ans": ["sinx+xcosx", "xcosx+sinx"],
+         "hint": "(uv)′ = u′v + uv′，u=x，v=sin x。",
+         "why": "1·sin x + x·cos x = sin x + x cos x。"},
+
+        {"id": "L4-08", "type": "in",
+         "q": "求导：f(x) = x²·ln x",
+         "ans": ["2xlnx+x", "x+2xlnx"],
+         "hint": "u=x²，v=ln x，用乘积法则。",
+         "why": "2x·ln x + x²·(1/x) = 2x ln x + x。第二项约掉一个 x。"},
 
         {"id": "L4-12", "type": "in",
          "q": "求导：f(x) = x² + 1/x",
@@ -106,12 +112,6 @@ init python:
          "ans": 0,
          "hint": "乘积法则，注意 (cos x)′ 自带负号。",
          "why": "1·cos x + x·(−sin x) = cos x − x sin x。漏掉余弦导数的负号就会选 B。"},
-
-        {"id": "L4-16", "type": "in",
-         "q": "求导：f(x) = e^x·sin x",
-         "ans": ["e^x(sinx+cosx)", "e^xsinx+e^xcosx"],
-         "hint": "u=e^x，v=sin x；e^x 求导不变。",
-         "why": "e^x·sin x + e^x·cos x = e^x(sin x + cos x)。"},
 
         {"id": "L4-17", "type": "in",
          "q": "求导：f(x) = (x²+1)(x²−1)。提示：先化简。",

@@ -121,16 +121,16 @@ translate english inter1_17347427:
     知微 "What's the rush."
 
 # game/scenes/interlude.rpy:55
-translate english inter1_af291cc5:
+translate english inter1_509013aa:
 
-    # "她从讲台下拿出一沓手写的卡片——每张一道昨天的错题，背面画着图。"
-    "" "She pulls a stack of handwritten cards out from under the lectern — one wrong problem from yesterday per card, with diagrams on the back."
+    # "她从讲台下拿出一沓手写的卡片——每张一道今天做过的题，专挑最容易错的，背面画着图。"
+    "" "She pulls a stack of handwritten cards out from under the lectern — one question from today on each card, the ones most easily missed, with diagrams on the back."
 
 # game/scenes/interlude.rpy:56
-translate english inter1_d6c0ab52:
+translate english inter1_e2c591cc:
 
-    # 知微 "昨晚挑灯刻的。……用词不当，是「写」的。"
-    知微 "Engraved by lamplight last night.... Wrong word. 'Written.'"
+    # 知微 "午休时现刻的。……用词不当，是「写」的。"
+    知微 "Engraved over the lunch break, just now.... Wrong word. 'Written.'"
 
 # game/scenes/interlude.rpy:60
 translate english inter1_ff0ad259:
@@ -163,10 +163,10 @@ translate english inter2_df7e2dec:
     "" "You lift your bag, ready to sprint — a transparent umbrella settles steadily above your head."
 
 # game/scenes/interlude.rpy:80
-translate english inter2_1e89f4b6:
+translate english inter2_35ba302a:
 
-    # 知微 "跑什么。感冒了，下周的课谁来上。"
-    知微 "Run where. If you catch a cold, who's attending next week's lesson."
+    # 知微 "跑什么。感冒了，明天的课谁来上。"
+    知微 "Run where. If you catch a cold, who's attending tomorrow's lesson."
 
 # game/scenes/interlude.rpy:81
 translate english inter2_8b8e4ec8:
@@ -175,10 +175,10 @@ translate english inter2_8b8e4ec8:
     我 "President, this is..."
 
 # game/scenes/interlude.rpy:82
-translate english inter2_392d6d02:
+translate english inter2_89283cb5:
 
-    # 知微 "两把。摊主送的。……他以为我买一送一，我就送出去了。"
-    知微 "Two. The vendor threw in a free one.... He thought buy-one-get-one, so I gave one away."
+    # 知微 "两把。摊主非说买一送一，硬塞给我一把。多出来的，归你。"
+    知微 "Two. The vendor insisted it was buy-one-get-one and forced an extra one on me. The spare is yours."
 
 # game/scenes/interlude.rpy:83
 translate english inter2_7b8bc491:
@@ -697,10 +697,10 @@ translate english inter5_6564f28c:
     云曦 "...Archive path updated to 'Most Important.'"
 
 # game/scenes/interlude.rpy:290
-translate english inter6_435c3b69:
+translate english inter6_9c930960:
 
-    # "考前最后一个晚自习，教学楼老了脾气——停电了。"
-    "" "The last evening study before the exam, the old teaching building loses its temper-the power goes out."
+    # "考前最后一个晚自习，老教学楼闹起了脾气——停电了。"
+    "" "The last evening study before the exam, and the old teaching building throws a tantrum — the power goes out."
 
 # game/scenes/interlude.rpy:291
 translate english inter6_059fe323:
@@ -812,9 +812,6 @@ translate english inter6_4b7ee815:
 
 translate english strings:
 
-    old "{color=#fff4e0}『明天早读前，来社团。有东西给你。别问，问就是教具。』{/color}"
-    new "{color=#fff4e0}'Before morning reading tomorrow, come to the club. I have something for you. Don't ask-if you ask, it's teaching equipment.'{/color}"
-
     old "下午放学，社团教室"
     new "Afternoon dismissal, the club room"
 
@@ -878,3 +875,7 @@ translate english strings:
     old "对云曦说「明天你负责在最后一排加油」"
     new "Tell Yunxi: 'Tomorrow, your job is cheering from the back row'"
 
+translate english strings:
+
+    old "{color=#fff4e0}『放学后，来社团。有东西给你。别问，问就是教具。』{/color}"
+    new "{color=#fff4e0}'After school, come to the club. I have something for you. Don't ask-if you ask, it's teaching equipment.'{/color}"

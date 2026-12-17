@@ -47,9 +47,6 @@ translate english strings:
     old "提示："
     new "Hint: "
 
-    old "支持写法：x^2、3x、1/2、sinx、e^x、1/x 等"
-    new "Accepted forms: x^2, 3x, 1/2, sinx, e^x, 1/x, etc."
-
     old "交 卷"
     new "Submit"
 
@@ -178,3 +175,12 @@ translate english strings:
     old "要把错题本全部清空吗？所有记录都会被抹掉，无法撤销。"
     new "Clear the whole mistake notebook? All records will be erased — this cannot be undone."
 
+translate english strings:
+
+    old "支持写法：x^2、3x、1/2、sinx、e^x、1/x 等；写完按回车或点「交卷」"
+    new "Accepted forms: x^2, 3x, 1/2, sinx, e^x, 1/x, etc.; press Enter when done, or click 'Submit'."
+
+translate english strings:
+
+    old "随堂练习 · 第 [q_round] / [quiz_total] 题"
+    new "Drill · Question [q_round] of [quiz_total]"

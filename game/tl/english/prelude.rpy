@@ -31,10 +31,10 @@ translate english pre1_90ce37ae:
     云曦 "Soy milk, two yuan. Fried dough stick, two yuan. I've run the numbers: the set is the best deal."
 
 # game/prelude.rpy:29
-translate english pre1_deef65cf:
+translate english pre1_05c6e9e2:
 
-    # "你交出四块钱，换来一杯热豆浆和一根油条。蒸汽把镜片糊白了。"
-    "" "You hand over four yuan and get a cup of hot soy milk and a fried dough stick. The steam fogs your glasses."
+    # "你刚摸出四块钱，摊主朝云曦努了努嘴——付过了。你于是白得一杯热豆浆和一根油条。蒸汽把镜片糊白了。"
+    "" "You have just fished out four yuan when the vendor nods toward Yunxi — already paid. So you get a cup of hot soy milk and a fried dough stick for nothing. The steam fogs your glasses."
 
 # game/prelude.rpy:31
 translate english pre1_638a3388:
@@ -55,10 +55,10 @@ translate english pre1_097d2ae4:
     知微 "I came to pick up my club member. Hold it. Before we go inside, the rules must be clear."
 
 # game/prelude.rpy:35
-translate english pre1_84e58c8b:
+translate english pre1_7d25c7dd:
 
-    # 知微 "七节课，一共五十六题。每一题都只有一次“首答”机会。"
-    知微 "Seven lessons, fifty-six questions in total. Every one of them gets a single 'first answer' chance."
+    # 知微 "七节课，一共四十二题。每一题都只有一次“首答”机会。"
+    知微 "Seven lessons, forty-two questions in total. Every one of them gets a single 'first answer' chance."
 
 # game/prelude.rpy:41
 translate english pre1_dc853c6b:
@@ -181,10 +181,10 @@ translate english pre1_be0197ce:
     云曦 "Got it! I'm in charge of cheerleading, mistake archiving, and blocking the door whenever you try to run."
 
 # game/prelude.rpy:96
-translate english pre1_fefb1ef9:
+translate english pre1_33f51693:
 
-    # 知微 "别吓他。……另外，今天八题考的不是计算，是“看懂图、分清词”。"
-    知微 "Don't scare him. ...Also, today's eight questions test not calculation but 'reading the graph, telling the words apart'."
+    # 知微 "别吓他。……另外，今天六题，计算都不难——难在看懂图、分清词。"
+    知微 "Don't scare him. ...Also, today's six questions are not hard to calculate — the hard part is reading the graph and telling the words apart."
 
 # game/prelude.rpy:97
 translate english pre1_06b22045:
@@ -277,10 +277,10 @@ translate english pre2_e1858225:
     "" "While you're picking a rice ball, Zhiwei raps a knuckle against the shelf."
 
 # game/prelude.rpy:133
-translate english pre2_c9f769b0:
+translate english pre2_8a04d38f:
 
-    # 知微 "今晚八题，一句话概括：全部用定义算。"
-    知微 "Tonight's eight, in one sentence: solve everything straight from the definition."
+    # 知微 "今晚六题，一句话概括：前三题认定义，后三题用定义算。"
+    知微 "Tonight's six, in one sentence: the first three are about recognizing the definition, the last three are worked out with it."
 
 # game/prelude.rpy:134
 translate english pre2_d877bfa8:
@@ -379,10 +379,10 @@ translate english pre3_c3afabf5:
     云曦 "Also: in the last thirty seconds you looked at the chicken leg three times and at the watch once. The priority is clear. I don't need to file it for you."
 
 # game/prelude.rpy:174
-translate english pre3_1b4c1b26:
+translate english pre3_6160917f:
 
-    # 知微 "下午八题。"
-    知微 "Eight questions this afternoon."
+    # 知微 "下午六题。"
+    知微 "Six questions this afternoon."
 
 # game/prelude.rpy:176
 translate english pre3_30a8f5c5:
@@ -391,16 +391,16 @@ translate english pre3_30a8f5c5:
     "" "You stop mid-bite, the chicken drumstick frozen in the air."
 
 # game/prelude.rpy:177
-translate english pre3_cd39cb48:
+translate english pre3_b582ec9a:
 
-    # 知微 "别皱眉。今天八题是全场最友好的一课——基本公式表。"
-    知微 "Don't frown. Today's eight come from the friendliest lesson of all — the basic formula table."
+    # 知微 "别皱眉。今天六题是全场最友好的一课——基本公式表。"
+    知微 "Don't frown. Today's six come from the friendliest lesson of all — the basic formula table."
 
 # game/prelude.rpy:178
-translate english pre3_9a51f0e9:
+translate english pre3_4d99f9e9:
 
-    # 知微 "四类轮番出现：常数与幂函数，三角，指数，对数。"
-    知微 "Four families take turns: constants and powers, trig, exponential, logarithm."
+    # 知微 "三类轮番出现：常数与幂函数，三角，对数。"
+    知微 "Three families take turns: constants and powers, trig, logarithms."
 
 # game/prelude.rpy:179
 translate english pre3_bdd31c82:
@@ -409,16 +409,16 @@ translate english pre3_bdd31c82:
     知微 "One method, one line: see a function, recite its derivative. Recite it right, and the problem is half solved."
 
 # game/prelude.rpy:180
-translate english pre3_ddbabc71:
+translate english pre3_a12bf44a:
 
-    # 云曦 "提醒：第三段是“组合拳”，会把两张表叠在一张题里。所以第一段起，就要练到条件反射。"
-    云曦 "A reminder: the third set throws combos — two tables folded into one question. So from the very first set, drill until it's reflex."
+    # 云曦 "提醒：第三段是“改写题”——根式、分式，得先改写成幂，才套得上表。所以第一段起，就要练到条件反射。"
+    云曦 "A reminder: the third set is 'rewrite' questions — roots and fractions that must first be rewritten as powers before the table applies. So from the very first set, drill until it's reflex."
 
 # game/prelude.rpy:181
-translate english pre3_5ea36289:
+translate english pre3_5e9a008e:
 
-    # 知微 "每三题休息一次，是她替你们求来的。——吃。"
-    知微 "A break every three questions — she bargained that for you. —Now eat."
+    # 知微 "每两题休息一次，是她替你们求来的。——吃。"
+    知微 "A break every two questions — she bargained that for you. —Now eat."
 
 # game/prelude.rpy:182
 translate english pre3_a3bc272b:
@@ -541,10 +541,10 @@ translate english pre4_cbb37134:
     知微 "Eat while you listen."
 
 # game/prelude.rpy:230
-translate english pre4_50b82f97:
+translate english pre4_8a85855a:
 
-    # 知微 "今天八题：和、差、积、商。"
-    知微 "Today's eight: sums, differences, products, quotients."
+    # 知微 "今天六题：和、差、积、商。"
+    知微 "Today's six: sums, differences, products, quotients."
 
 # game/prelude.rpy:232
 translate english pre4_d04c8beb:
@@ -625,10 +625,10 @@ translate english pre5_76ec9dd7:
     "" "You take two skewers of radish; Zhiwei orders only a cup of hot tea."
 
 # game/prelude.rpy:268
-translate english pre5_082d81fb:
+translate english pre5_2abf5589:
 
-    # 知微 "链式法则，八题。口诀一句：先剥外层，内层原样抄，再乘内层的导数。"
-    知微 "Chain rule, eight questions. One rhyme: peel the outer layer first, copy the inner one as-is, then multiply by the inner derivative."
+    # 知微 "链式法则，六题。口诀一句：先剥外层，内层原样抄，再乘内层的导数。"
+    知微 "Chain rule, six questions. One rhyme: peel the outer layer first, copy the inner one as-is, then multiply by the inner derivative."
 
 # game/prelude.rpy:269
 translate english pre5_57fb7960:
@@ -649,10 +649,10 @@ translate english pre5_d50c9eed:
     知微 "Nine out of ten mistakes are exactly that — forgetting to multiply by the inner layer. The mistake notebook has already saved it a seat."
 
 # game/prelude.rpy:272
-translate english pre5_941b8733:
+translate english pre5_3414c12f:
 
-    # 云曦 "坏消息说完，说好消息：今晚最后有几道三层套娃。剥得动，你就正式脱离新手村。"
-    云曦 "Bad news delivered, now the good: tonight ends with a few three-layer matryoshkas. Peel those, and you officially leave the beginner village."
+    # 云曦 "坏消息说完，说好消息：今晚最后有一道三层套娃。剥得动，你就正式脱离新手村。"
+    云曦 "Bad news delivered, now the good: tonight ends with one three-layer matryoshka. Peel that, and you officially leave the beginner village."
 
 # game/prelude.rpy:277
 translate english pre5_e31428de:
@@ -733,10 +733,10 @@ translate english pre6_cc9619ff:
     "" "At noon, the bento gets shared in a corner of the cafeteria."
 
 # game/prelude.rpy:315
-translate english pre6_0ef7121f:
+translate english pre6_5fa0d596:
 
-    # 知微 "今天八题，三件武器：隐函数求导、高阶导数、切线方程。"
-    知微 "Today's eight, three weapons: implicit differentiation, higher derivatives, tangent equations."
+    # 知微 "今天六题，三件武器：隐函数求导、高阶导数、切线方程。"
+    知微 "Today's six, three weapons: implicit differentiation, higher derivatives, tangent equations."
 
 # game/prelude.rpy:317
 translate english pre6_fe0da175:
@@ -823,10 +823,10 @@ translate english pre7_fbcc7b49:
     "" "Zhiwei pays and slides the hot soy milk within your reach."
 
 # game/prelude.rpy:353
-translate english pre7_bfd71761:
+translate english pre7_8e36ef8e:
 
-    # 知微 "今天八题，综合。计分规则和平时一样，但流程只有一条——"
-    知微 "Eight questions today, everything combined. Scoring is the same as always, but there is only one rule of the process—"
+    # 知微 "今天六题，综合。计分规则和平时一样，但流程只有一条——"
+    知微 "Six questions today, everything combined. Scoring is the same as always, but there is only one rule of the process—"
 
 # game/prelude.rpy:355
 translate english pre7_91bb8aa4:
@@ -835,10 +835,10 @@ translate english pre7_91bb8aa4:
     知微 "Name the question type, pick the mnemonic, then put pen down. Concept questions: picture it. Definition questions: three steps. Formula questions: recite the table. Composite questions: peel the onion. Tangent questions: find the point, find the slope."
 
 # game/prelude.rpy:356
-translate english pre7_d93dd192:
+translate english pre7_25da3b20:
 
-    # 知微 "卡住就跳过。这八题不是按难度排的，按“像谁”排的。"
-    知微 "If you're stuck, skip. These eight aren't ordered by difficulty — they're ordered by whose style they're written in."
+    # 知微 "卡住就点提示——期末也允许，只是这道题少拿 3 分。这六题不是按难度排的，按“像谁”排的。"
+    知微 "If you're stuck, click the hint — the final allows it too, it just costs 3 points on that question. These six aren't ordered by difficulty — they're ordered by whose style they're written in."
 
 # game/prelude.rpy:357
 translate english pre7_44e8058d:
@@ -949,4 +949,3 @@ translate english strings:
 
     old "接过社长递来的粉笔"
     new "Take the chalk the President offers"
-

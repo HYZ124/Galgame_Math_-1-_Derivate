@@ -302,7 +302,7 @@ transform board_show:
 #   会连入场一起循环，半身像每 5.6 秒重新推一次镜头，非常鬼畜。
 # 【答题反馈】math_core.rpy 的 do_problem 用 score_pop 飘出 +10/+7/+5。
 #   show 语句不阻塞剧情，动效在下一条对白播放期间自己走完，所以没有 pause，
-#   不拖慢做题节奏（一局 41 题，加 pause 就是白多几十秒）。
+#   不拖慢做题节奏（一局 42 题，加 pause 就是白多几十秒）。
 # 【回忆快门】love.rpy 的 show_memory / recall.rpy 的 mem13 用 shutter 白闪 +
 #   memory_live 慢推（Ken Burns）。memory_live 的 zoom 只会 ≥1.0，缩小会露黑边。
 # 【要关动画】把 card_rise / bust_center / score_pop / memory_live 的首帧直接写成
@@ -324,6 +324,19 @@ transform score_pop:
     linear 0.14 alpha 1.0 zoom 1.0
     linear 0.34 yalign 0.26
     linear 0.22 alpha 0.0
+
+# 题目框出场：底色 0.25 秒压暗、题目框 0.35 秒淡入（math_core.rpy 的 mc_screen /
+# in_screen）。对齐在这里也写一遍，Transform 包在外面时题目框仍然居中。
+# 要关动画：把两个 transform 的首帧 alpha 改成 1.0 即可。
+transform quiz_veil_in:
+    alpha 0.0
+    easeout 0.25 alpha 1.0
+
+transform quiz_card_in:
+    xalign 0.5
+    yalign 0.5
+    alpha 0.0
+    easeout 0.35 alpha 1.0
 
 # 快门白闪（拍照梗）+ 回忆照片的极慢推近
 define shutter = Fade(0.10, 0.0, 0.30, color="#ffffff")

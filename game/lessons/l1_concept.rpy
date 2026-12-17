@@ -2,7 +2,7 @@
 # 第 1 课题库：变化率与切线（20 题）
 # mc = 选择题（ans 为选项下标），in = 填空题（ans 为可接受答案列表）
 #
-# 【实跑题量】本文件存 20 题，游戏里只取前 8 题——切片位置在 script.rpy 的
+# 【实跑题量】本文件存 20 题，游戏里每课从前 8 题里挑 6 题——切片位置在 script.rpy 的
 #   `call practice(L1[a:b], off)`（off 只续接界面题号）。要加题量改切片，别删题。
 # 【加一题的字段】id（L1-NN，全工程唯一）/ type（mc 或 in）/ q / opts（4 项，仅 mc）/
 #   ans / hint / why。ans：mc 写正确项下标且**永远写 0**，位置由 math_core 的 init 20

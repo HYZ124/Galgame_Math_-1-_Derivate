@@ -72,11 +72,11 @@ translate english clue1_a71df707:
     # "她说得滴水不漏。只是那一整夜，屏幕边缘那圈蓝光，一次都没有暗下去过。"
     "" "Airtight. Only-that whole night, the ring of blue light at the edge of the screen never dimmed once."
 
-# game/scenes/bridge.rpy:70
-translate english clue1_f8f27175:
+# game/scenes/bridge.rpy:76
+translate english clue1_44086a77:
 
-    # "你撕下草稿纸一角，写下「YUNJI_2019·权限不足·两点零七分」，压在水杯底下。"
-    "" "You tear off a corner of scratch paper and write 'YUNJI_2019 / access denied / 2:07 a.m.', then press it under your cup."
+    # "你撕下草稿纸一角，写下「YUNJI_2019·权限不足·两点十一分」，压在水杯底下。"
+    "" "You tear off a corner of scratch paper and write 'YUNJI_2019 / access denied / 2:11 a.m.', then press it under your cup."
 
 # game/scenes/bridge.rpy:71
 translate english clue1_3b395145:
@@ -114,11 +114,11 @@ translate english clue2_8bc20f45:
     # "第四天下课，社长在小吃街尽头停住了。前面是一栋围起蓝色铁皮的旧楼，门口贴着搬迁公告。"
     "" "Classes end on day four, and the president stops at the far end of the snack street. Ahead stands an old building wrapped in blue sheet metal, a relocation notice taped to its gate."
 
-# game/scenes/bridge.rpy:99
-translate english clue2_01236b31:
+# game/scenes/bridge.rpy:105
+translate english clue2_ab62f396:
 
-    # 知微 "……这里以前是校办的数据中心。我读高三那年，它拆过一次。"
-    知微 "...The university's data center used to be here. The year I took the entrance exam, they tore it down once."
+    # 知微 "……这里以前是数据园区的三号楼。我读高三那年，它退役过一批设备。"
+    知微 "...Building 3 of the data park used to be here. The year I took the entrance exam, one batch of its equipment was retired."
 
 # game/scenes/bridge.rpy:100
 translate english clue2_33e19b8c:

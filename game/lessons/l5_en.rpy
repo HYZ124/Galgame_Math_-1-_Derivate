@@ -30,4 +30,5 @@ init python:
         {"id": "L5-23", "q": "f(x) = e^(5x); find f′(0).", "hint": "f′(x) = 5e^(5x); when substituting x=0, e⁰=1.", "why": "f′(0) = 5e⁰ = 5."},
         {"id": "L5-24", "q": "(tan 3x)′ = ?", "opts": ["3 ÷ cos²3x", "3 ÷ cos²x", "1 ÷ cos²3x", "−3 ÷ cos²3x"], "hint": "(tan u)′ = u′/cos²u.", "why": "u=3x, u′=3, so the answer is 3/cos²(3x). Keep the factor 3 and do not move it anywhere else."},
         {"id": "L5-25", "q": "Differentiate: f(x) = (x−1) ÷ (x+1) (write it as (x-1)/(x+1))", "hint": "Quotient rule: [1·(x+1) − (x−1)·1]/(x+1)²; the numerator is a constant.", "why": "(x+1−x+1)/(x+1)² = 2/(x+1)²."},
+        {"id": "L5-26", "q": "Differentiate: f(x) = sin³2x (write it as (sin(2x))^3)", "hint": "Three nested layers: outermost a cube, in the middle sin, innermost 2x. Peel from the outside in; every layer you enter multiplies on one more derivative.", "why": "(sin³2x)′ = 3sin²2x·(sin 2x)′ = 3sin²2x·2cos 2x = 6sin²2x·cos 2x. Three layers, and not one of them may be skipped."},
     ]

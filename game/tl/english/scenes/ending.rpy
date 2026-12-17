@@ -84,11 +84,11 @@ translate english epilogue_zw_e5b0810d:
     # sysvoice "—— 彩蛋 · 后日谈 ——"
     sysvoice "- Bonus Scene: After the Story -"
 
-# game/scenes/ending.rpy:51
-translate english epilogue_zw_94f07f2c:
+# game/scenes/ending.rpy:236
+translate english epilogue_zw_b573010c:
 
-    # "成绩公布后的第三天。校门口，卖关东煮的摊子照常冒着白气。"
-    "" "The third day after results were posted. At the school gate, the oden stall steams as usual."
+    # "又是一个傍晚。校门口，卖关东煮的摊子照常冒着白气。"
+    "" "Another evening. At the school gate, the oden stall steams as usual."
 
 # game/scenes/ending.rpy:52
 translate english epilogue_zw_50a4ebcc:
@@ -96,17 +96,41 @@ translate english epilogue_zw_50a4ebcc:
     # 知微 "说好的惯例，不许打折。两串萝卜，一杯热茶——我请。"
     知微 "A promised tradition admits no discounts. Two skewers of radish, one cup of hot tea — my treat."
 
+# game/scenes/ending.rpy:240
+translate english epilogue_zw_4d98529c:
+
+    # 我 "社长，我成绩出来了。没到及格线。"
+    我 "President, my results are out. Below the passing line."
+
+# game/scenes/ending.rpy:242
+translate english epilogue_zw_8b2d0b65:
+
+    # 知微 "我知道。C 的意思是还没消化完——所以从明天起，错题本每天过一页。"
+    知微 "I know. C means it hasn't fully sunk in yet — so from tomorrow, one page of the mistake notebook a day."
+
+# game/scenes/ending.rpy:243
+translate english epilogue_zw_7fc99be1:
+
+    # "她用竹签在空中画了一条先降后升的曲线。"
+    "" "She draws a curve in the air with her skewer — first falling, then rising."
+
+# game/scenes/ending.rpy:244
+translate english epilogue_zw_2b8b8619:
+
+    # 知微 "你看，先降后升。最低点已经过去了，往右，都是上升。"
+    知微 "See: first down, then up. The lowest point is already behind you; to the right, it's all rising."
+
 # game/scenes/ending.rpy:53
 translate english epilogue_zw_8b46a4f0:
 
     # 我 "社长，我成绩出来了。比你预计的高。"
     我 "President, my score came out. Higher than you predicted."
 
-# game/scenes/ending.rpy:55
-translate english epilogue_zw_3b8f3399:
+# game/scenes/ending.rpy:248
+translate english epilogue_zw_e0f92f0b:
 
-    # 知微 "我知道。我预计的是『及格』，你考的是『不错』——中间差的那部分，"
-    知微 "I know. I predicted 'pass.' You delivered 'pretty good' — the gap in between,"
+    # 知微 "我知道。我预计的是『及格』，你考的是『不错』——横轴是这七天，纵轴是分数，"
+    知微 "I know. I predicted 'pass.' You delivered 'pretty good' — the horizontal axis is these seven days, the vertical axis is your score,"
 
 # game/scenes/ending.rpy:56
 translate english epilogue_zw_cd58e51e:
@@ -114,11 +138,11 @@ translate english epilogue_zw_cd58e51e:
     # "她用竹签比了个向上弯的弧。"
     "" "She traces an upward-curving arc in the air with the bamboo skewer."
 
-# game/scenes/ending.rpy:57
-translate english epilogue_zw_75bb6ef1:
+# game/scenes/ending.rpy:250
+translate english epilogue_zw_4af925fd:
 
-    # 知微 "叫斜率。"
-    知微 "Is called slope."
+    # 知微 "这条线的斜率，一直是正的。"
+    知微 "and the slope of that line has been positive all the way."
 
 # game/scenes/ending.rpy:58
 translate english epilogue_zw_5da49c62:
@@ -338,10 +362,10 @@ translate english final_choice_73724f00:
     "" "After school only one desk is still upright. The president uses it as a table and spreads two schedules across it."
 
 # game/scenes/ending.rpy:47
-translate english final_choice_4edf235e:
+translate english final_choice_5e8ea3eb:
 
-    # 知微 "这条规则我只说第三遍：火漆的信里只有一个约定，顶层的门只开一次。"
-    知微 "I'll say this rule a third time: the wax-sealed letter holds one promise, and the rooftop door opens once."
+    # 知微 "这条规则我只说一遍：火漆的信里只有一个约定，顶层的门只开一次。"
+    知微 "I'll say this rule only once: the wax-sealed letter holds one promise, and the rooftop door opens once."
 
 # game/scenes/ending.rpy:48
 translate english final_choice_6d15b12b:
@@ -529,11 +553,11 @@ translate english bye_zw_aad38318:
     # 知微 "……上顶层那天，鞋带系好。信上那个签名，很久以前替一个小孩签过一次。"
     知微 "...On the day you go up to the rooftop, tie your shoes properly. That signature on the letter — a long time ago I signed it once for a child."
 
-# game/scenes/ending.rpy:124
-translate english bye_zw_2eb49845:
+# game/scenes/ending.rpy:127
+translate english bye_zw_420fcfde:
 
-    # 知微 "这句不在题目里。不用回答。"
-    知微 "That line isn't part of the question. No answer required."
+    # 知微 "这句不在题目里。不用回答，也不用送。"
+    知微 "That line isn't part of the question. No answer required — and don't see me off."
 
 # game/scenes/ending.rpy:126
 translate english bye_zw_45ba025b:

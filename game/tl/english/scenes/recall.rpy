@@ -102,11 +102,17 @@ translate english recall1_93f148dd:
     # 云曦 "我可以帮你记。你说过的每一道题，我都存着。"
     云曦 "I can remember for you. Every problem you ever said out loud, I kept."
 
-# game/scenes/recall.rpy:70
-translate english recall1_1e9257a8:
+# game/scenes/recall.rpy:71
+translate english recall1_53d5e5fc:
 
-    # 云曦 "存到哪里？……存到「你回来」那里。"
-    云曦 "Kept where? ...I kept them in the folder called 'when you come back'."
+    # 我 "……存到哪里？"
+    我 "...Kept where?"
+
+# game/scenes/recall.rpy:72
+translate english recall1_eb4aac04:
+
+    # 云曦 "存到「你回来」那里。"
+    云曦 "In the folder called 'when you come back'."
 
 # game/scenes/recall.rpy:73
 translate english recall1_c251a181:
@@ -126,11 +132,11 @@ translate english recall1_f1c10f72:
     # "（它躺在主菜单的「回忆相册」最末一格。那一格没有拍照的人。）"
     "" "(It lies in the last cell of the Memory Gallery on the main menu. That cell has no photographer.)"
 
-# game/scenes/recall.rpy:83
-translate english recall1_e93b60c9:
+# game/scenes/recall.rpy:85
+translate english recall1_8229d77d:
 
-    # "九月，父亲换岗，家里搬去别的城市。走之前你特意请了半天假，跑去机房跟她道别。"
-    "" "In September your father changed posts and the family moved to another city. Before you left you took half a day off on purpose and ran to the machine room to say goodbye to her."
+    # "八月下旬，父亲换岗，家里搬去别的城市。走之前你特意跑了一趟机房，跟她道别。"
+    "" "In late August your father changed posts and the family moved to another city. Before you left you made a special trip to the machine room to say goodbye to her."
 
 # game/scenes/recall.rpy:84
 translate english recall1_724946be:
@@ -258,11 +264,11 @@ translate english recall1_38eefb04:
     # "屏幕边缘那圈蓝光，很安心地、很慢地暗了下去。它不知道自己在等谁。你还知道。"
     "" "At the edge of the screen the blue halo dims — slowly, contentedly. It doesn't know who it is waiting for. You still do."
 
-# game/scenes/recall.rpy:144
-translate english recall2_5fd8dee9:
+# game/scenes/recall.rpy:146
+translate english recall2_4f2de1d2:
 
-    # "回收单上的编号，和文件夹同源——社长那句「不是巧合」，你听了一整天。"
-    "" "The number on the recycling slip shares a source with the folder — the president's 'that is no coincidence' stayed in your ears all day."
+    # "回收单上的编号，和文件夹同源——社长那句「能被留下的，都是有人特意没删掉的」，你想了一整天。"
+    "" "The number on the recycling slip shares a source with the folder — the president's line 'everything that survived did so because someone chose not to delete it' stayed on your mind all day."
 
 # game/scenes/recall.rpy:145
 translate english recall2_e1499c4e:
@@ -486,11 +492,11 @@ translate english recall3_a2ed2c3d:
     # 云曦 "那天，你要带谁上去，我不管。今晚这一分钟，是我的。"
     云曦 "That day, who you take up there — that is not my business. This one minute tonight is."
 
-# game/scenes/recall.rpy:219
-translate english recall3_70a79e83:
+# game/scenes/recall.rpy:222
+translate english recall3_8d3ee130:
 
-    # "你把 U 盘插进电脑，把那段音频另存成一份，命名成三个字：「第七排」。"
-    "" "You plug the USB stick into the computer and save a copy of the audio, naming it with three characters: 'the seventh row'."
+    # "你把那段音频拖到桌面上，另存一份，命名成三个字：「第七排」。"
+    "" "You drag the audio file onto the desktop and save a copy of it, naming it with three characters: 'the seventh row'."
 
 # game/scenes/recall.rpy:220
 translate english recall3_e91911f3:
@@ -522,11 +528,11 @@ translate english recall3_8df1a7e9:
     # "你把音频的建目录时间、文件名、权限提示抄成三行，天亮后塞进教案夹。"
     "" "You copy out three lines — creation time, filename, permission message — and slip them into the lesson-plan folder at daybreak."
 
-# game/scenes/recall.rpy:231
-translate english recall3_5d6cb4e4:
+# game/scenes/recall.rpy:234
+translate english recall3_33c11573:
 
-    # "社长看完没有抬头，只是把自己那本「可疑事物登记」翻到最新一页，添了第四行。"
-    "" "The president finishes reading without lifting her head, turns her own Suspicious Items Register to its newest page, and adds a fourth line."
+    # "社长看完没有抬头，只是把自己那本「可疑事物登记」翻到最新一页，添上一行。"
+    "" "The president finishes reading without lifting her head, turns her own Suspicious Items Register to its newest page, and adds a line."
 
 # game/scenes/recall.rpy:236
 translate english recall3_fbdc37b1:
@@ -546,11 +552,11 @@ translate english recall3_43e52561:
     # "你把错题本合上，压在那行铅笔字上面。要去顶层的人，今晚先把鞋带系好。"
     "" "You close the mistake notebook and press it down on top of that pencil line. Anyone going up to the rooftop should tie their shoelaces properly tonight."
 
-# game/scenes/recall.rpy:240
-translate english recall3_ac06b67b:
+# game/scenes/recall.rpy:243
+translate english recall3_0093f35b:
 
-    # "「明天，顶层的门只开一次。」"
-    "" "'Tomorrow, the rooftop door opens only once.'"
+    # "「那天，顶层的门只开一次。」"
+    "" "'That day, the rooftop door opens only once.'"
 
 # game/scenes/recall.rpy:241
 translate english recall3_d11cd80f:
@@ -598,4 +604,3 @@ translate english strings:
 
     old "{color=#fff4e0}『编号 03：音频 07_口诀.wav。批注：寄件人=签收人。顶层那天，我们一起去。——苏』{/color}"
     new "{color=#fff4e0}'Entry 03: audio 07_mnemonic.wav. Note: sender = receiver. The rooftop day — we go up together. — Su'{/color}"
-

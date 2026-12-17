@@ -307,10 +307,10 @@ translate english date2_f9a87c2a:
     知微 "Later I passed the teachers' college exam and came back to take over the math club that was nearly disbanded."
 
 # game/scenes/dates.rpy:149
-translate english date2_ec078e22:
+translate english date2_23160a7c:
 
-    # 知微 "特训班、七节课、五十六道题——不是我发明的。是这家店的教学大纲。"
-    知微 "The boot camp, seven lessons, 56 questions — I didn't invent any of it. This shop wrote the syllabus."
+    # 知微 "特训班、七节课、四十二道题——不是我发明的。是这家店的教学大纲。"
+    知微 "The boot camp, seven lessons, 42 questions — I didn't invent any of it. This shop wrote the syllabus."
 
 # game/scenes/dates.rpy:150
 translate english date2_919858be:
@@ -403,10 +403,10 @@ translate english date2_a25996fc:
     知微 "...You're seeing things. The rain is the slanted one."
 
 # game/scenes/dates.rpy:180
-translate english date2_efd8ca4c:
+translate english date2_4c698e14:
 
-    # "这次她没否认，也没纠正。只是走快了一点，好让晚风替她把耳朵吹凉。"
-    "" "This time she neither denies nor corrects it. She only walks a bit faster, letting the night breeze cool her ears for her."
+    # "嘴上说是雨斜了，伞却没往回挪半寸。她只是走快了一点，好让晚风替她把耳朵吹凉。"
+    "" "She says the rain is slanting, but the umbrella doesn't shift back half an inch. She only walks a bit faster, letting the night breeze cool her ears for her."
 
 # game/scenes/dates.rpy:195
 translate english date3_78140974:
@@ -577,10 +577,10 @@ translate english date3_a8234803:
     "" "Before the lights go out you glance once more at that small blue glow. It's dimmer than usual-like someone with closed eyes, still keeping watch over you."
 
 # game/scenes/dates.rpy:268
-translate english date4_1caf127a:
+translate english date4_adf8d54b:
 
-    # "考后第三天，晚上十一点，你在便利店货架间听到一个绝不该出现在这里的声音。"
-    "" "Third day after the exams, eleven at night: between the convenience store shelves you hear a voice that absolutely should not be here."
+    # "出分后的第三个晚上，十一点，你在便利店货架间听到一个绝不该出现在这里的声音。"
+    "" "The third night after the scores came out, eleven at night: between the convenience store shelves you hear a voice that absolutely should not be here."
 
 # game/scenes/dates.rpy:269
 translate english date4_241294d0:
@@ -601,10 +601,10 @@ translate english date4_29dbb860:
     知微 "(Her hand jerks; the pen clatters back onto the shelf.) Club procurement. The math club's annotation pens are due for replacement, and as president... doing it in person is perfectly reasonable."
 
 # game/scenes/dates.rpy:273
-translate english date4_d9fa413e:
+translate english date4_7dc82973:
 
-    # 我 "午夜十二点，跨了三条街，亲自采购。"
-    我 "Midnight. Three streets crossed. Procuring in person."
+    # 我 "晚上十一点，跨了三条街，亲自采购。"
+    我 "Eleven at night. Three streets crossed. Procuring in person."
 
 # game/scenes/dates.rpy:275
 translate english date4_c5ca9bd9:
@@ -781,4 +781,3 @@ translate english strings:
 
     old "「另一支，是留给云曦的吧。」"
     new "'The other pen is for Yunxi, isn't it.'"
-

@@ -2,7 +2,6 @@
 
 translate english strings:
 
-
     old "回想记录"
     new "History"
 
@@ -11,10 +10,6 @@ translate english strings:
 
     old "自动"
     new "Auto"
-
-
-
-
 
     old "开始游戏"
     new "Start Game"
@@ -28,7 +23,6 @@ translate english strings:
     old "系统设置"
     new "Settings"
 
-
     old "返回主菜单"
     new "Main Menu"
 
@@ -40,75 +34,6 @@ translate english strings:
 
     old "退出游戏"
     new "Quit"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # TODO: Translation updated at 2026-09-26 00:10
 
@@ -409,8 +334,6 @@ translate english strings:
     old "菜单"
     new "Menu"
 
-
-
 # TODO: Translation updated at 2026-10-05 20:23
 
 translate english strings:
@@ -430,3 +353,7 @@ translate english strings:
     old "删除全部存档、完全重新开始？所有进度和错题记录都会消失，无法撤销。"
     new "Delete all saves and start completely over? All progress and mistake records will be gone — this cannot be undone."
 
+translate english strings:
+
+    old "属性"
+    new "Stats"

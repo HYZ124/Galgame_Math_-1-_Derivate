@@ -115,17 +115,29 @@ translate english lesson1_c9e2d511:
     # 云曦 "讲解完毕。接下来是残酷环节——"
     云曦 "Lecture complete. Now the brutal part—"
 
+# game/script.rpy:350
+translate english lesson1_0078e5a3:
+
+    # 云曦 "随堂练习六连发！分两段，中间有休息——大概算个安慰吧。加油！"
+    云曦 "Pop quiz, six shots in a row! Two rounds with a break in the middle — count that as a consolation, I guess. Go!"
+
 # game/script.rpy:106
 translate english lesson1_2c3aff27:
 
     # "她扫了一眼你的答题记录，粉笔在指间转了半圈。"
     "" "She glances over your answer log, chalk spinning half a turn between her fingers."
 
-# game/script.rpy:107
-translate english lesson1_fcc25211:
+# game/script.rpy:356
+translate english lesson1_64466e73:
 
-    # 知微 "割线和切线，混了吧？Δy÷Δx 是平均，取极限才是瞬时。一个住在区间上，一个住在点上。"
-    知微 "Secant and tangent — you mixed them up, didn't you? Δy÷Δx is the average; take the limit and it turns instantaneous. One lives on an interval, the other at a single point."
+    # 知微 "错的那几道，多半卡在同一处：Δy÷Δx 是平均，取极限才是瞬时。一个住在区间上，一个住在点上。"
+    知微 "The ones you missed most likely snagged on the same spot: Δy÷Δx is the average; take the limit and it turns instantaneous. One lives on an interval, the other at a single point."
+
+# game/script.rpy:372
+translate english lesson1_bc4b997c:
+
+    # 知微 "三道全对。平均住在区间上，瞬时住在点上——这两户，你没走错门。"
+    知微 "All three correct. The average lives on an interval, the instantaneous at a single point — of those two houses, you never knocked on the wrong door."
 
 # game/script.rpy:115
 translate english lesson1_cc52446a:
@@ -199,11 +211,23 @@ translate english lesson2_475abd10:
     # 知微 "可导一定连续，连续不一定可导。这句话，考试会感谢你。"
     知微 "Differentiable implies continuous; continuous does not imply differentiable. The exam will thank you for this line."
 
-# game/script.rpy:154
-translate english lesson2_5bdddce4:
+# game/script.rpy:437
+translate english lesson2_08fa0148:
 
-    # 云曦 "第二课随堂练习，上——！分两段，中间有休息。"
-    云曦 "Lesson two drill, coming up—! Two sets, one break."
+    # 云曦 "第二课随堂练习，上——！一共六题，分两段，中间有休息。"
+    云曦 "Lesson two drill, coming up—! Six questions in all, two sets, one break."
+
+# game/script.rpy:438
+translate english lesson2_3e22a363:
+
+    # "知微从教案里抽出六张题卡，在桌角码成一摞，最上面那张翻过来扣着。"
+    "" "Zhiwei pulls six question cards out of her lesson notes and squares them into a stack at the corner of the desk, the top one turned face down."
+
+# game/script.rpy:439
+translate english lesson2_246e2d96:
+
+    # "夜里的教室很静。笔尖落纸之前，你先把「增量、作商、取极限」默念了一遍。"
+    "" "The night classroom is very quiet. Before your pen touches the paper, you silently run through it once more: increment, quotient, limit."
 
 # game/script.rpy:159
 translate english lesson2_fc2f26bd:
@@ -217,6 +241,12 @@ translate english lesson2_0c9383a1:
     # "她把那道 |x| 的图又描了一遍——左支一条线，右支一条线，两根斜率互不相让。"
     "" "She traces the |x| graph again — one line on the left branch, one on the right, two slopes refusing to yield to each other."
 
+# game/script.rpy:446
+translate english lesson2_4d11b162:
+
+    # 知微 "卡在“作商”这一步的人，多半是括号没敢展开。定义式统共三个动作，别自己给它加戏。剩下三道，把括号拆干净。"
+    知微 "Anyone stuck at the 'form the quotient' step usually didn't dare expand the brackets. The definition has exactly three moves — don't write it extra scenes of your own. Three to go: tear those brackets clean open."
+
 # game/script.rpy:163
 translate english lesson2_e30c49b0:
 
@@ -228,6 +258,12 @@ translate english lesson2_ee71ec0e:
 
     # 知微 "她学会了吊胃口，进步的不止你一个。继续。"
     知微 "She has learned to tease. Progress isn't yours alone. Continue."
+
+# game/script.rpy:439
+translate english lesson2_e0a2f029:
+
+    # 知微 "定义题还有错。没关系——定义是最后一道保险：公式忘了，还能靠它现场推出来。错的那几道，今晚重算一遍。"
+    知微 "Still mistakes on the definition questions. That's fine — the definition is your last safety net: forget a formula and you can still derive it on the spot. Redo the ones you missed tonight."
 
 # game/script.rpy:170
 translate english lesson2_261c46ed:
@@ -258,6 +294,18 @@ translate english lesson3_babbf40a:
 
     # 知微 "表不长。但它是所有后续计算的地基——今天练到条件反射为止。"
     知微 "The table isn't long. But it is the foundation of every calculation after it — today you drill it until it's reflex."
+
+# game/script.rpy:492
+translate english lesson3_70a3d515:
+
+    # 云曦 "六题警告。这不是演习。——每两题歇一次，是我唯一的请求，社长批了。"
+    云曦 "Six questions incoming. This is not a drill. A break every two questions was my one request, and the president approved it."
+
+# game/script.rpy:493
+translate english lesson3_50dd3f98:
+
+    # "知微把公式表往黑板边上推了推，空出正中间的位置——那是留给题目的。"
+    "" "Zhiwei slides the formula table toward the edge of the blackboard, clearing the space in the middle — that space is saved for the questions."
 
 # game/script.rpy:196
 translate english lesson3_8d4f0ffa:
@@ -301,6 +349,18 @@ translate english lesson3_8d97ae14:
     # 知微 "就这。能把“就这”两个字说出口，才算真的会。第二段，让它们知道厉害。"
     知微 "Is that all — only when you can say it without hesitating have you truly learned it. Set two. Show them what you've got."
 
+# game/script.rpy:511
+translate english lesson3_08f43d59:
+
+    # 云曦 "播报播报：进度四题，错题本新添 [len(last_wrong)] 条——鼓励库存很充足，这让我很难办。"
+    云曦 "Bulletin, bulletin: four questions in, and the mistake notebook just gained [len(last_wrong)] entries — my encouragement stock is plentiful, which puts me in a difficult spot."
+
+# game/script.rpy:513
+translate english lesson3_a9580ab4:
+
+    # 云曦 "播报播报：进度四题，错题本薄得可怜，我的鼓励库存快用完了——这让我很难办。"
+    云曦 "Bulletin, bulletin: four questions in, the mistake notebook is pitifully thin, and my encouragement stock is running out — quite the dilemma for me."
+
 # game/script.rpy:212
 translate english lesson3_b3c82f83:
 
@@ -330,6 +390,12 @@ translate english lesson3_63871d53:
 
     # 知微 "是。"
     知微 "Yes."
+
+# game/script.rpy:529
+translate english lesson3_99acfad7:
+
+    # 云曦 "六题都扛过来了！奖励：想吃什么随便点，我记账——社长付钱。"
+    云曦 "You survived all six! Reward: order whatever you like — I'll put it on the president's tab."
 
 # game/script.rpy:238
 translate english lesson4_831eed22:
@@ -367,6 +433,36 @@ translate english lesson4_c443a433:
     # 云曦 "比如 (x+1)(x−1) 这种，展开只要两秒。"
     云曦 "Something like (x+1)(x−1)? Two seconds to expand it."
 
+# game/script.rpy:562
+translate english lesson4_6731ad90:
+
+    # 知微 "随堂练习，六题，分三段。法则就写在黑板上——不用背，会用就行。"
+    知微 "Drill time: six questions, in three sets. The rules are right there on the blackboard — no need to memorize them, just know how to use them."
+
+# game/script.rpy:563
+translate english lesson4_7c721136:
+
+    # "她把板擦搁进粉笔槽，退后半步。黑板上三条法则并排站着，像在等你挑。"
+    "" "She sets the eraser down in the chalk tray and takes half a step back. The three rules stand side by side on the blackboard, as if waiting for you to pick one."
+
+# game/script.rpy:569
+translate english lesson4_4da8eb4d:
+
+    # 知微 "停。前两题里有错。别急着往下翻——把用到的法则写在题旁边，再算一遍。"
+    知微 "Stop. There's a mistake among the first two. Don't rush on — write the rule you used beside the question, then work it out again."
+
+# game/script.rpy:571
+translate english lesson4_2f41dc85:
+
+    # 知微 "停。前两题全对。和差最宽容，乘积你也守住了。"
+    知微 "Stop. Both of the first two are correct. Sum and difference are the most forgiving, and you held the product rule too."
+
+# game/script.rpy:550
+translate english lesson4_bd0e37af:
+
+    # 知微 "接下来是翻车率最高的一条。它最容易错在两处——分母忘平方，符号抄反。"
+    知微 "Next comes the rule with the highest crash rate. It fails most often in two places — forgetting to square the denominator, and flipping the sign."
+
 # game/script.rpy:251
 translate english lesson4_0c17a20a:
 
@@ -385,17 +481,23 @@ translate english lesson4_315644e0:
     # 云曦 "复读机已就位。观察到：嘴巴在念口诀，手已经翻开了下一题。很好。"
     云曦 "Parrot mode engaged. Observation: mouth chanting the rhyme, hand already flipping to the next question. Good."
 
-# game/script.rpy:260
-translate english lesson4_7796e54d:
+# game/script.rpy:562
+translate english lesson4_7597e5a8:
 
-    # 云曦 "休息播报：检测到“先化简再求导”使用率直线上升。社长让我转告你——她看见了，她很欣慰。"
-    云曦 "Break bulletin: use of simplify-before-differentiating is skyrocketing. The president asked me to say — she sees you, and she is pleased."
+    # 云曦 "休息播报：商法则的翻车现场已归档。社长让我转告你——她看见了，她说这是必经之路。"
+    云曦 "Break bulletin: the quotient-rule crash site is archived. The president asked me to say — she sees you, and she says it's the road everyone has to walk."
 
-# game/script.rpy:262
-translate english lesson4_d5599b1b:
+# game/script.rpy:564
+translate english lesson4_0db41ba1:
 
-    # 知微 "我没说过这种话。……不过，会先把 (x+1)(x−1) 展开再动手的人，确实比硬乘的——强一点。"
-    知微 "I never said that. ...Still, one who expands (x+1)(x−1) before striking is indeed — a bit stronger than one who brute-forces the product."
+    # 云曦 "休息播报：商法则零翻车，数据干净得像刚擦过的黑板。社长让我转告你——她看见了，她很欣慰。"
+    云曦 "Break bulletin: zero crashes on the quotient rule — data as clean as a freshly wiped blackboard. The president asked me to say — she sees you, and she is pleased."
+
+# game/script.rpy:566
+translate english lesson4_26896db4:
+
+    # 知微 "我没说过这种话。……不过，下一段有送分题：能先把 (x+1)(x−1) 展开再动手的人，确实比硬乘的——强一点。"
+    知微 "I never said that. ...Still, the next section has a free point: one who expands (x+1)(x−1) before striking is indeed — a bit stronger than one who brute-forces the product."
 
 # game/script.rpy:263
 translate english lesson4_5922e2d6:
@@ -403,11 +505,23 @@ translate english lesson4_5922e2d6:
     # 我 "就一点？"
     我 "Just a bit?"
 
-# game/script.rpy:270
-translate english lesson4_16c7e908:
+# game/script.rpy:569
+translate english lesson4_802baf46:
 
-    # 知微 "乘积、商、化简，三条路你都走通了。中间的错题，晚上抄一遍过程。"
-    知微 "Product, quotient, simplification — you've walked all three roads. For the mistakes, copy out the full process tonight."
+    # 知微 "我的标准，会跟着你的水平涨。最后两题，一题送分，一题按上限来。"
+    知微 "My standards rise along with your level. The last two questions — one free point, one at the upper limit."
+
+# game/script.rpy:575
+translate english lesson4_a71ee21e:
+
+    # 知微 "乘积、商、化简，三条路你都走过了。中间的错题，晚上抄一遍过程。"
+    知微 "Product, quotient, simplification — you've walked all three roads. For the mistakes along the way, copy out the full process tonight."
+
+# game/script.rpy:577
+translate english lesson4_5d24cffd:
+
+    # 知微 "乘积、商、化简，三条路你都走通了。今晚不用抄错题——把三条法则各默写一遍。"
+    知微 "Product, quotient, simplification — you've walked all three roads through. No copying mistakes tonight — write each of the three rules out from memory instead."
 
 # game/script.rpy:271
 translate english lesson4_7a073d5e:
@@ -451,11 +565,17 @@ translate english lesson5_f8ed5085:
     # 知微 "九成的错误，都是忘了乘内层。链条断一环，整个都不对。"
     知微 "Nine out of ten errors are forgetting the inner derivative. Break one link, and the whole chain is wrong."
 
-# game/script.rpy:295
-translate english lesson5_8673254e:
+# game/script.rpy:636
+translate english lesson5_8c7fdabe:
 
-    # 知微 "三角、指数、对数、幂，四种外壳轮流出题。准备。"
-    知微 "Trigonometric, exponential, logarithmic, power — four kinds of shells, rotating in turns. Get ready."
+    # 知微 "三角、指数、对数、幂，四种外壳轮流出题。一共六题，分三段。准备。"
+    知微 "Trigonometric, exponential, logarithmic, power — four kinds of shells, rotating in turns. Six questions in all, in three sets. Get ready."
+
+# game/script.rpy:638
+translate english lesson5_6a1d014a:
+
+    # "云曦把台灯往你的草稿纸那边推了推。夜里的题，总得看得清楚一点。"
+    "" "Yunxi nudges the desk lamp toward your scratch paper. Questions at night deserve to be seen a little more clearly."
 
 # game/script.rpy:301
 translate english lesson5_955cca98:
@@ -481,17 +601,23 @@ translate english lesson5_e0b28ff9:
     # "夜风从窗缝钻进来，粉笔灰在台灯下慢慢落。"
     "" "Night air slips through the window crack; chalk dust drifts slowly down in the lamplight."
 
-# game/script.rpy:311
-translate english lesson5_6c5d2e21:
+# game/script.rpy:654
+translate english lesson5_0f7f1531:
 
-    # 云曦 "错题监测：断掉的环节，高度集中在“忘了乘内层”。建议给它立一块碑，碑文写——链条断一环，全链都白干。"
-    云曦 "Error monitor: broken links cluster heavily around forgetting the inner derivative. I suggest a tombstone. Inscription: one broken link voids the whole chain."
+    # 云曦 "错题监测：前四题错了 [len(last_wrong)] 道。先查是不是“忘了乘内层”——链条断一环，全链都白干。"
+    云曦 "Error monitor: [len(last_wrong)] misses in the first four questions. Check first whether you 'forgot the inner derivative' — one broken link voids the whole chain."
 
-# game/script.rpy:313
-translate english lesson5_0bea0ad2:
+# game/script.rpy:656
+translate english lesson5_b47f8dde:
 
-    # 知微 "最后一组，三层套娃。剥到底，第五课才算真的懂。"
-    知微 "Final set: triple-layer matryoshka. Only when you peel to the core have you truly learned lesson five."
+    # 云曦 "错题监测：四题零断链，碑文暂时用不上了。"
+    云曦 "Error monitor: four questions, zero broken links. The tombstone inscription won't be needed for now."
+
+# game/script.rpy:634
+translate english lesson5_7b44875e:
+
+    # 知微 "最后一组：一道带陷阱的两层，一道三层套娃。剥到底，第五课才算真的懂。"
+    知微 "Final set: a two-layer one with a trap, and a three-layer matryoshka. Only when you peel to the core have you truly learned lesson five."
 
 # game/script.rpy:314
 translate english lesson5_3ae9e126:
@@ -510,6 +636,12 @@ translate english lesson5_3b69e6de:
 
     # 云曦 "数据同步：本次平均反应时间比第一课缩短了——唔，说人话就是，变强了。"
     云曦 "Data sync: your average reaction time is shorter than lesson one's — hmm, in human words: you got stronger."
+
+# game/script.rpy:647
+translate english lesson5_688ec548:
+
+    # 云曦 "三层套娃那道没剥到底——没关系，错题本替你记着呢。下次剥到底的，就是你。"
+    云曦 "You didn't peel the three-layer matryoshka all the way — that's fine, the mistake notebook is remembering it for you. Next time, the one who peels to the core will be you."
 
 # game/script.rpy:336
 translate english lesson6_777d371b:
@@ -559,11 +691,35 @@ translate english lesson6_16d6bf23:
     # 知微 "那是坐标轴的装饰线。做题。"
     知微 "Those were decorative axis lines. Solve problems."
 
+# game/script.rpy:709
+translate english lesson6_6504fc05:
+
+    # 知微 "六题，分两段。三件武器，每一件都会用到。"
+    知微 "Six questions, in two sets. Three weapons — every one of them will be used."
+
+# game/script.rpy:710
+translate english lesson6_8bae75f1:
+
+    # "题卡递到你手里的时候，还带着黑板旁边的粉笔灰味。"
+    "" "When the question cards reach your hands, they still smell of the chalk dust from beside the blackboard."
+
+# game/script.rpy:690
+translate english lesson6_ff259af4:
+
+    # 知微 "中场休息。……刚才切线方程那道题错了。回头想三步：切点、斜率、点斜式——少一步都不行。"
+    知微 "Halftime. ...You got the tangent-line equation question wrong just now. Think back over the three steps: point of tangency, slope, point-slope form — not one of them can be skipped."
+
 # game/script.rpy:352
 translate english lesson6_9b88a930:
 
     # 知微 "中场休息。……刚才切线方程那道题，你取的斜率很准。"
     知微 "Halftime. ...That tangent-line question just now — the slope you picked was exact."
+
+# game/script.rpy:695
+translate english lesson6_4573ea37:
+
+    # 云曦 "社长开小灶了！证据已录音，期末家长在场时播放。"
+    云曦 "The president is giving extra tutoring! Evidence recorded — to be played when your parents are here for the final."
 
 # game/script.rpy:354
 translate english lesson6_09f6fe53:
@@ -589,17 +745,23 @@ translate english lesson6_5582eb2d:
     # "你去接水的时候，听见粉笔在黑板上轻轻敲了两下。"
     "" "While you fetch water, you hear chalk tap the board twice, softly."
 
-# game/script.rpy:364
-translate english lesson6_9be7923e:
+# game/script.rpy:729
+translate english lesson6_7a34c473:
 
-    # 知微 "六课全部结束。明天——不，现在，就是期末。"
-    知微 "All six lessons are over. Tomorrow — no, right now — is the final."
+    # 知微 "回来。后三题：隐函数、切线方程、二阶导，混着来。别慌——它们说到底，是同一件事：都在“变化”。"
+    知微 "Back. The last three: implicit functions, tangent equations, second derivatives, all mixed together. Don't panic — at bottom they're the same thing: everything is changing."
 
 # game/script.rpy:382
 translate english lesson7_7f35beed:
 
     # "最后一课。黑板上的字被擦掉，只留下题目。"
     "" "The last lesson. Everything on the blackboard is erased; only the problems remain."
+
+# game/script.rpy:767
+translate english lesson7_fde6fecb:
+
+    # 知微 "综合测验六题：概念、定义、公式、四则、链式、隐函数、切线——全部在里面。"
+    知微 "Final test, six questions: concepts, definitions, formulas, arithmetic rules, chain rule, implicit functions, tangents — it's all in there."
 
 # game/script.rpy:384
 translate english lesson7_e9a14544:
@@ -619,11 +781,23 @@ translate english lesson7_a2991db5:
     # "教室安静得能听见粉笔灰落下的声音。"
     "" "The classroom is so quiet you can hear chalk dust settling."
 
+# game/script.rpy:772
+translate english lesson7_c4f1b104:
+
+    # "六张题卡依次摆到你面前。你写下名字，把第一张拉到眼前。"
+    "" "Six question cards are laid out in front of you, one after another. You write down your name and pull the first one close."
+
 # game/script.rpy:395
 translate english lesson7_73397eb9:
 
     # 知微 "……写完了。"
     知微 "...Done."
+
+# game/script.rpy:782
+translate english lesson7_c8768d71:
+
+    # 知微 "不管分数是多少，先说一句：七天，四十二题，你没有中途逃走。"
+    知微 "Whatever the score says, one thing first: seven days, forty-two questions, and you never ran away."
 
 # game/script.rpy:398
 translate english lesson7_235fdf2c:
@@ -642,12 +816,6 @@ translate english finale_b2835512:
 
     # sysvoice "得分 [score] / [full]　·　一次答对 [first_try_correct] / [total_questions] 题"
     sysvoice "Score [score] / [full] · First-try correct: [first_try_correct] / [total_questions]"
-
-# game/script.rpy:436
-translate english finale_571089a0:
-
-    # 知微 "S。我收回第一课前你说“我数学很头疼”时的那张脸。"
-    知微 "S. I take back the face you pulled before lesson one when you said “math is my nightmare.”"
 
 # game/script.rpy:437
 translate english finale_c47794fa:
@@ -733,6 +901,18 @@ translate english finale_07305f69:
     # "她递过来一支崭新的粉笔，在指间转了半圈。"
     "" "She hands you a brand-new piece of chalk, spinning it half a turn between her fingers."
 
+# game/script.rpy:853
+translate english finale_c861ff5e:
+
+    # 知微 "考前那支旧的，是我老师留给我的。它只负责护你进考场。"
+    知微 "The old one you had before the exam was left to me by my teacher. Its only job was to see you safely into the exam room."
+
+# game/script.rpy:854
+translate english finale_e623865f:
+
+    # 知微 "这支新的，归你。"
+    知微 "This new one is yours."
+
 # game/script.rpy:460
 translate english finale_35fa747f:
 
@@ -793,11 +973,11 @@ translate english finale_0da46d28:
     # 云曦 "截图归档！标题就叫《体面的学生》。"
     云曦 "Screenshot archived! Title: The Presentable Student."
 
-# game/script.rpy:483
-translate english finale_ab3620ff:
+# game/script.rpy:880
+translate english finale_c37f4053:
 
-    # "错题本（如果有）："
-    "" "Mistake notebook (if any):"
+    # "她翻开错题本，指尖停在最后一页。"
+    "" "She opens the mistake notebook, and her fingertips stop on the last page."
 
 # game/script.rpy:486
 translate english finale_8b4bbff3:
@@ -1137,11 +1317,11 @@ translate english prologue_44839010:
     # 云曦 "问到关键了。我的迁移日志只残存最后一行，其余全是乱码——"
     云曦 "Now that's the key question. My migration log survives only in its last line; the rest is all gibberish-"
 
-# game/script.rpy:114
-translate english prologue_9090aaab:
+# game/script.rpy:269
+translate english prologue_0c5dcffc:
 
-    # sysvoice "日志残片 · 20██/07/██ 03:14：『第 7 号实例随新介质转移。署名：云迹·运维值班（手写）。』"
-    sysvoice "Log fragment, 20██/07/██ 03:14: 'Instance No.7 transferred with the new medium. Signed: Cloud Trace, on-duty ops (handwritten).'"
+    # sysvoice "日志残片 · 20██/08/██ 03:14：『第 7 号实例随新介质转移。署名：云迹·运维值班（手写）。』"
+    sysvoice "Log fragment, 20██/08/██ 03:14: 'Instance No.7 transferred with the new medium. Signed: Cloud Trace, on-duty ops (handwritten).'"
 
 # game/script.rpy:115
 translate english prologue_1112cb24:
@@ -1233,12 +1413,6 @@ translate english finale_ef2c4cba:
     # 知微 "……谁在动你的手机？"
     知微 "...Who is touching your phone?"
 
-# game/script.rpy:663
-translate english finale_da3731ab:
-
-    # sysvoice "『想弄清我是谁，就把导数练到能在梦里解题。三天后的傍晚，教学楼顶层。——云迹』"
-    sysvoice "'To learn who I am, practice derivatives until you can solve them in your dreams. Three days from now, at dusk, top floor of the teaching building. - Cloud Trace'"
-
 # game/script.rpy:664
 translate english finale_4a503728:
 
@@ -1251,29 +1425,17 @@ translate english finale_f9430451:
     # 云曦 "因为写它的人，就住在我残存记忆的最后一页。"
     云曦 "Because the person who wrote it lives on the last page of my surviving memory."
 
-# game/script.rpy:668
-translate english finale_856c9a33:
-
-    # 知微 "前代社长父亲留下的信，嘱托里写着：「特训结束那天，交给他。」……现在，还不到拆开的时候。"
-    知微 "A letter left by the previous president's father. The instruction read: 'Hand it to him on the day the boot camp ends.'... Now is not yet the time to open it."
-
 # game/script.rpy:669
 translate english finale_b0900014:
 
     # 我 "……所以这七天，从头到尾都是一场——"
     我 "...So these seven days, start to finish, were one-"
 
-# game/script.rpy:671
-translate english finale_d6c4b9ef:
+# game/script.rpy:920
+translate english finale_611826cc:
 
-    # 云曦 "是一场「把你带到我们面前」的题。第二部见，笨蛋。"
-    云曦 "A problem engineered to 'bring you before us.' See you in Part Two, idiot."
-
-# game/script.rpy:674
-translate english finale_7cfa941f:
-
-    # "——《导数物语》 第一部 · 完 ——"
-    "" "- Derivative Story, Part One, End -"
+    # 云曦 "是一场「把你带到我们面前」的题。……而且，这道题还没有算完。"
+    云曦 "It was a problem engineered to 'bring you before us.' ...And that problem still isn't solved."
 
 # TODO: Translation updated at 2026-10-05 20:15
 # TODO: Translation updated at 2026-10-05 20:23
@@ -1298,6 +1460,12 @@ translate english prologue_6b6bba79:
     # 云曦 "记录核对：同一句开场白，播放 [_runs] 遍。但你听不懂的那部分，每一遍都是新的。"
     云曦 "Log check: the same opening line, played [_runs] times. But the part you don't understand is new every single time."
 
+# game/script.rpy:227
+translate english prologue_9ad1ef0d:
+
+    # 我 "这次我知道后面有什么。七节课，四十二道题，还有一句你一直不肯说的来历。"
+    我 "This time I know what's coming. Seven lessons, forty-two questions, and one line about where you came from that you still won't say."
+
 # game/script.rpy:121
 translate english prologue_97d34952:
 
@@ -1315,6 +1483,12 @@ translate english finale_6b613cda:
 
     # 知微 "区别是——上次你被我拖进来，这次是你自己走进来的。这一条比分数值钱。"
     知微 "The difference is — last time I dragged you in. This time you walked in yourself. That's worth more than the score."
+
+# game/script.rpy:813
+translate english finale_97bbb2a2:
+
+    # 知微 "S。我收回第一课课前，你说“其实我数学很——”时，我在心里替你补上的那半句。"
+    知微 "S. I take back the half sentence I finished for you in my head before lesson one, when you said 'actually, my math is really —'."
 
 translate english strings:
 
@@ -1336,18 +1510,6 @@ translate english lesson6_df1bde63:
     云曦 "However the exam goes, it's fine. I'm here — and that line doesn't get revised."
 
 # TODO: Translation updated at 2026-10-23 03:56
-
-# game/script.rpy:361
-translate english lesson3_1454af24:
-
-    # 知微 "最后两题的难度，是我中途偷偷调高的。公式背得再熟，也要经得起组合拳。"
-    知微 "I quietly cranked up the difficulty of the last two midway. However well you've memorized the formulas, you'd better survive a combination punch."
-
-# game/script.rpy:427
-translate english lesson4_e5180871:
-
-    # 知微 "我的标准，会跟着你的水平涨。最后两题，按上限来。"
-    知微 "My standards rise along with your level. The last two questions — by the upper limit."
 
 # game/script.rpy:145
 translate english cold_open_d44f44b6:
@@ -1481,12 +1643,6 @@ translate english prologue_5abd0977:
     # 云曦 "三点二十七分我是在陪你那盏台灯。要数据吗。"
     云曦 "At 3:27 I was keeping your desk lamp company. Want the data."
 
-# game/script.rpy:213
-translate english prologue_afcaa258:
-
-    # 我 "这次我知道后面有什么。七节课，五十六道题，还有一句你一直不肯说的来历。"
-    我 "This time I know what's coming. Seven lessons, fifty-six questions, and one line about where you came from that you still won't say."
-
 # game/script.rpy:221
 translate english prologue_c31ddc28:
 
@@ -1577,59 +1733,11 @@ translate english prologue_f0f1f056:
     # "台灯熄了。枕头边那一点蓝，比平时晚了一些才暗下去——像谁在很远的地方，多留了一盏灯。"
     "" "The desk lamp goes off. The little blue by your pillow takes longer than usual to dim — as if someone far away were leaving one more light on."
 
-# game/script.rpy:319
-translate english lesson1_c352d346:
+# game/script.rpy:707
+translate english lesson6_90585b75:
 
-    # 云曦 "随堂练习八连发！分两段，中间有休息——大概算个安慰吧。加油！"
-    云曦 "Pop quiz, eight shots in a row! Two rounds with a break in the middle — count that as a consolation, I guess. Go!"
-
-# game/script.rpy:324
-translate english lesson1_3da5ed83:
-
-    # 知微 "停一下。前四题，是探路的。"
-    知微 "Hold on. The first four questions were just scouting."
-
-# game/script.rpy:394
-translate english lesson2_4ab9139a:
-
-    # 知微 "卡在“作商”这一步的人，多半是括号没敢展开。定义式统共三个动作，别自己给它加戏。剩下四道，把括号拆干净。"
-    知微 "Anyone stuck at the 'form the quotient' step usually didn't dare expand the brackets. The definition has exactly three moves — don't write it extra scenes of your own. Four to go: tear those brackets clean open."
-
-# game/script.rpy:436
-translate english lesson3_647205bf:
-
-    # 云曦 "八题警告。这不是演习。——每三题歇一次，是我唯一的请求，社长批了。"
-    云曦 "Eight questions incoming. This is not a drill. A break every three questions was my one request, and the president approved it."
-
-# game/script.rpy:469
-translate english lesson3_572debb5:
-
-    # 云曦 "八题都扛过来了！奖励：想吃什么随便点，我记账——社长付钱。"
-    云曦 "You survived all eight! Reward: order whatever you like — I'll put it on the president's tab."
-
-# game/script.rpy:505
-translate english lesson4_4fb9de3f:
-
-    # 知微 "停。前三题，乘积法则基本没输，可惜商法则翻了两回车——分母忘平方，符号抄反。"
-    知微 "Stop. Three in, the product rule has barely lost a point — but the quotient rule crashed twice: denominator not squared, sign flipped."
-
-# game/script.rpy:639
-translate english lesson6_e61b2560:
-
-    # 知微 "回来。后四题：隐函数、二阶导、切线方程，混着来。别慌——它们说到底，是同一件事：都在“变化”。"
-    知微 "Back. The last four: implicit functions, second derivatives, tangent equations, all mixed together. Don't panic — at bottom they're the same thing: everything is changing."
-
-# game/script.rpy:676
-translate english lesson7_af397396:
-
-    # 知微 "综合测验八题：概念、定义、公式、四则、链式、隐函数、切线——全部在里面。"
-    知微 "Final test, eight questions: concepts, definitions, formulas, arithmetic rules, chain rule, implicit functions, tangents — it's all in there."
-
-# game/script.rpy:690
-translate english lesson7_8745ad34:
-
-    # 知微 "不管分数是多少，先说一句：七天，五十六题，你没有中途逃走。"
-    知微 "Whatever the score says, one thing first: seven days, fifty-six questions, and you never ran away."
+    # 知微 "六课全部结束。明天——就是期末。"
+    知微 "All six lessons are over. Tomorrow — is the final."
 
 translate english strings:
 
@@ -1671,11 +1779,11 @@ translate english lesson1_dd86442e:
     # 云曦 "叮——补给时间！我按你的答题速度算了一下：现在需要一块糖。"
     云曦 "Ding— refuel time! I ran the numbers on your answering speed: you need a candy, right now."
 
-# game/script.rpy:453
-translate english lesson3_e1feaab4:
+# game/script.rpy:496
+translate english lesson3_ba7071fe:
 
-    # 云曦 "播报播报：进度六题，错题本薄得可怜，我的鼓励库存快用完了——这让我很难办。"
-    云曦 "Newsflash: six questions down, the mistake notebook is pitifully thin, and my encouragement stock is running out — quite the dilemma for me."
+    # 知微 "最后两题，是我中途偷偷加的。表上找不到 √x 和 1/x——先把它们改写成幂，才套得上表。"
+    知微 "The last two I slipped in halfway. You won't find √x or 1/x in the table — rewrite them as powers first, and the table fits."
 
 # game/script.rpy:571
 translate english lesson5_c35c0adf:
@@ -1695,11 +1803,23 @@ translate english finale_d1b6d70b:
     # "进度条像幻觉一样消散，只留下一行很小的字——"
     "" "The progress bar dissolves like a hallucination, leaving just one tiny line of text-"
 
+# game/script.rpy:912
+translate english finale_5db0c5de:
+
+    # sysvoice "『想弄清我是谁，就把导数练到能在梦里解题。练成的那天傍晚，教学楼顶层。——云迹』"
+    sysvoice "'To learn who I am, practice derivatives until you can solve them in your dreams. At dusk on the day you manage it, top floor of the teaching building. - Cloud Trace'"
+
 # game/script.rpy:850
 translate english finale_a1ac9d87:
 
     # "社长忽然从包里取出一封火漆封口的信，塞进你手里。封口的手写字迹，和刚才那行小字一模一样。"
     "" "The president suddenly takes a wax-sealed letter from her bag and presses it into your hand. The handwriting on the seal is identical to that tiny line from moments ago."
+
+# game/script.rpy:917
+translate english finale_9b5a2c2a:
+
+    # 知微 "前代社长留下的信，嘱托里写着：「特训结束那天，交给他。」……现在，还不到拆开的时候。"
+    知微 "A letter left by the previous president. The instruction read: 'Hand it to him on the day the boot camp ends.'... Now is not yet the time to open it."
 
 # TODO: Translation updated at 2026-10-27 15:56
 
@@ -1744,6 +1864,18 @@ translate english lesson1_ce74acfe:
 
     # 知微 "对了——课前那辆「平均八十」的车，你心里有答案了吧。"
     知微 "That car from the start — averaging eighty — I think you have your answer now."
+
+# game/script.rpy:383
+translate english lesson1_4feb7526:
+
+    # 我 "没骗人。八十，是把整段路揉成一团的平均；一百，是仪表盘指到那一刻的瞬时。"
+    我 "I wasn't lying. Eighty is the average with the whole journey kneaded into one lump; a hundred is the instantaneous speed the dashboard shows at that one moment."
+
+# game/script.rpy:384
+translate english lesson1_30704215:
+
+    # 知微 "嗯。后者换个名字，叫导数。"
+    知微 "Right. The latter has another name: the derivative."
 
 translate english strings:
 
@@ -1802,3 +1934,15 @@ translate english lesson1_d44b2677:
     # 云曦 "现在，放心去见题目吧。"
     云曦 "Now, go meet the questions — with confidence."
 
+
+# game/script.rpy:362
+translate english lesson1_b4495de3:
+
+    # "知微把题卡一张张摆上桌，最上面那张写着「第一题」。你转了转笔，深吸了一口气。"
+    "" "Zhiwei lays the question cards out on the desk one by one; the top one reads 'Question one'. You spin your pen and take a deep breath."
+
+# game/script.rpy:367
+translate english lesson1_28385010:
+
+    # 知微 "停一下。前三题，是探路的。"
+    知微 "Hold on. The first three questions were just scouting."

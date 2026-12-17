@@ -6,6 +6,8 @@
 #   分支、side/inter/clue/bridge/date 各处 += 累加；route_now() 只比大小，相等即 neutral。
 #   课堂台词按 route_now() 分支；结局不再自动判定——final_choice 强制玩家当面选一个，
 #   写进 final_route，尾声只认 final_route（没选才回落 route_now()）。想调路线难度就改各处加值。
+#   【好感可见】love_yx / love_zw 显示在属性面板上（stats.rpy）。剧情里加好感写 $ gain("yx", n)，
+#   它会加分并弹出提示；直接写 love_yx += n 不会弹提示。
 #
 # 【加一张「回忆照片」memN】五步，少一步相册里就是空的或崩：
 #   1. 出图 1280×720 → game/images/memories/memN.png；

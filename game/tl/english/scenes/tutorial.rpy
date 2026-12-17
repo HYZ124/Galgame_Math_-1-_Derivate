@@ -120,11 +120,11 @@ translate english tutorial_a1b2c55a:
     # 知微 "还有，主菜单挂着一个「回忆相册」。一起走过的画面，会一张一张存进去。"
     知微 "Also, the main menu keeps a Memory Album. Every scene we share gets filed in, one page at a time."
 
-# game/scenes/tutorial.rpy:68
-translate english tutorial_00ec5d89:
+# game/scenes/tutorial.rpy:88
+translate english tutorial_e2c261fa:
 
-    # 云曦 "没解锁的格子会亮着「？？？」——那是留给未来的位置。"
-    云曦 "Locked slots glow with '???' — seats reserved for the future."
+    # 云曦 "相册只放已经拍到的画面——还没出现的那一张，就是留给未来的位置。"
+    云曦 "The album only holds pictures already taken — a picture that hasn't appeared yet is a seat reserved for the future."
 
 # game/scenes/tutorial.rpy:70
 translate english tutorial_421bacb8:
